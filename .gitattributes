@@ -1,0 +1,4 @@
+# keep Linux line endings for shell scripts, so Docker and CI run them on any OS
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf
