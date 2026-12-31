@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker></defs>
+<rect width="1600" height="960" fill="#ffffff"/>
+<text x="40" y="50" font-size="28" font-weight="bold" fill="#0f172a" text-anchor="start" >RegIntel AI</text>
+<text x="205" y="50" font-size="18" font-weight="normal" fill="#475569" text-anchor="start" >multi-tenant agentic RAG for RBI banking regulations</text>
+<rect x="900" y="36" width="16" height="16" rx="4" fill="#2563eb"/>
+<text x="922" y="49" font-size="13" font-weight="normal" fill="#475569" text-anchor="start" >request</text>
+<rect x="1002.5" y="36" width="16" height="16" rx="4" fill="#dc2626"/>
+<text x="1024.5" y="49" font-size="13" font-weight="normal" fill="#475569" text-anchor="start" >security</text>
+<rect x="1112.5" y="36" width="16" height="16" rx="4" fill="#7c3aed"/>
+<text x="1134.5" y="49" font-size="13" font-weight="normal" fill="#475569" text-anchor="start" >agent</text>
+<rect x="1200.0" y="36" width="16" height="16" rx="4" fill="#059669"/>
+<text x="1222.0" y="49" font-size="13" font-weight="normal" fill="#475569" text-anchor="start" >tools + data</text>
+<rect x="1340.0" y="36" width="16" height="16" rx="4" fill="#d97706"/>
+<text x="1362.0" y="49" font-size="13" font-weight="normal" fill="#475569" text-anchor="start" >LLM</text>
+<rect x="1412.5" y="36" width="16" height="16" rx="4" fill="#475569"/>
+<text x="1434.5" y="49" font-size="13" font-weight="normal" fill="#475569" text-anchor="start" >platform</text>
+<rect x="280" y="80" width="1300" height="580" rx="18" fill="#fcfcfd" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="1566" y="648" font-size="13" font-weight="bold" fill="#64748b" text-anchor="end" >FastAPI service · one Docker image</text>
+<rect x="40" y="115" width="220" height="120" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<path d="M40 127 a12 12 0 0 1 12 -12 h196 a12 12 0 0 1 12 12 v22 h-220 z" fill="#2563eb"/>
+<circle cx="62" cy="128" r="4.5" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M54 141 c0 -6 16 -6 16 0" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="80" y="138" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Bank staff</text>
+<text x="54" y="171" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >9-tab dashboard</text>
+<text x="54" y="191" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >JWT login (bcrypt)</text>
+<text x="54" y="211" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >6 banks · 10 roles</text>
+<rect x="300" y="115" width="250" height="120" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<path d="M300 127 a12 12 0 0 1 12 -12 h226 a12 12 0 0 1 12 12 v22 h-250 z" fill="#dc2626"/>
+<path d="M322 123 l8 3 v5 c0 5 -3.5 8 -8 10 c-4.5 -2 -8 -5 -8 -10 v-5 z" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="340" y="138" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >API gateway</text>
+<text x="314" y="171" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >request id · size limit</text>
+<text x="314" y="191" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >JWT check</text>
+<text x="314" y="211" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >rate limits per user/bank/IP</text>
+<rect x="590" y="115" width="250" height="120" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<path d="M590 127 a12 12 0 0 1 12 -12 h226 a12 12 0 0 1 12 12 v22 h-250 z" fill="#dc2626"/>
+<path d="M612 123 l8 3 v5 c0 5 -3.5 8 -8 10 c-4.5 -2 -8 -5 -8 -10 v-5 z" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="630" y="138" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Input guard</text>
+<text x="604" y="171" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >PII masking</text>
+<text x="604" y="191" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >prompt-injection check</text>
+<text x="604" y="211" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >abuse + off-topic block</text>
+<rect x="880" y="115" width="250" height="120" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<path d="M880 127 a12 12 0 0 1 12 -12 h226 a12 12 0 0 1 12 12 v22 h-250 z" fill="#2563eb"/>
+<path d="M904 122 l-8 12 h6 l-2 9 l8 -12 h-6 z" fill="#ffffff"/>
+<text x="920" y="138" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Answer cache</text>
+<text x="894" y="171" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >Redis, keyed by</text>
+<text x="894" y="191" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >bank + role + version</text>
+<text x="894" y="211" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >648 ms → 10 ms on a hit</text>
+<rect x="1170" y="115" width="390" height="120" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<path d="M1170 127 a12 12 0 0 1 12 -12 h366 a12 12 0 0 1 12 12 v22 h-390 z" fill="#7c3aed"/>
+<circle cx="1185" cy="126" r="3" fill="#ffffff"/>
+<circle cx="1199" cy="126" r="3" fill="#ffffff"/>
+<circle cx="1192" cy="139" r="3" fill="#ffffff"/>
+<path d="M1185 126 L1199 126 L1192 139 Z" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1210" y="138" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >LangGraph supervisor</text>
+<text x="1184" y="171" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >follow-up memory per bank + user</text>
+<text x="1184" y="191" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >rule router, LLM router fallback</text>
+<text x="1184" y="211" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >picks one or more tools, in order</text>
+<path d="M260 175 H298" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<path d="M550 175 H588" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<path d="M840 175 H878" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<path d="M1130 175 H1168" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<path d="M1005 115 V98 H150 V113" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+<text x="700" y="93" font-size="13" font-weight="bold" fill="#2563eb" text-anchor="middle" >cache hit: answer returned at once</text>
+<path d="M1365 235 V270" fill="none" stroke="#334155" stroke-width="2.2"/>
+<path d="M500 270 H1365" fill="none" stroke="#334155" stroke-width="2.2"/>
+<path d="M500 270 V298" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<path d="M930 270 V298" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<path d="M1360 270 V298" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="300" y="300" width="400" height="175" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<path d="M300 312 a12 12 0 0 1 12 -12 h376 a12 12 0 0 1 12 12 v22 h-400 z" fill="#059669"/>
+<rect x="315" y="315" width="14" height="11" rx="2" fill="#ffffff"/>
+<path d="M318 315 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="340" y="323" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Hybrid document retrieval</text>
+<text x="314" y="356" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >exact circular-number lookup</text>
+<text x="314" y="376" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >dense (bge-small) + BM25 → RRF fusion</text>
+<text x="314" y="396" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >cross-encoder rerank · in-force prior</text>
+<text x="314" y="416" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >CRAG: grade → rewrite → retry (max 2)</text>
+<rect x="730" y="300" width="400" height="175" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<path d="M730 312 a12 12 0 0 1 12 -12 h376 a12 12 0 0 1 12 12 v22 h-400 z" fill="#059669"/>
+<rect x="745" y="315" width="14" height="11" rx="2" fill="#ffffff"/>
+<path d="M748 315 v-3 a4 4 0 0 1 8 0 v3" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="770" y="323" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Text-to-SQL on bank data</text>
+<text x="744" y="356" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >templates or LLM-written SQL</text>
+<text x="744" y="376" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >sqlglot validator: one read-only SELECT</text>
+<text x="744" y="396" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >every table rewritten to user's bank</text>
+<text x="744" y="416" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >PII columns gated by role</text>
+<rect x="1160" y="300" width="400" height="175" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<path d="M1160 312 a12 12 0 0 1 12 -12 h376 a12 12 0 0 1 12 12 v22 h-400 z" fill="#059669"/>
+<circle cx="1175" cy="311" r="3" fill="#ffffff"/>
+<circle cx="1189" cy="311" r="3" fill="#ffffff"/>
+<circle cx="1182" cy="324" r="3" fill="#ffffff"/>
+<path d="M1175 311 L1189 311 L1182 324 Z" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1200" y="323" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Knowledge graph</text>
+<text x="1174" y="356" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >296 nodes · 2,451 edges</text>
+<text x="1174" y="376" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >supersedes · amends · repeals · penalises</text>
+<text x="1174" y="396" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >a rule's value today, earlier, or future</text>
+<text x="1174" y="416" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >same access filter as documents</text>
+<path d="M320 438 v22 a180.0 6 0 0 0 360 0 v-22" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+<ellipse cx="500.0" cy="438" rx="180.0" ry="6" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+<text x="500.0" y="459" font-size="13" font-weight="bold" fill="#059669" text-anchor="middle" >Qdrant · filtered by bank, role, clearance, ACL, version</text>
+<path d="M750 438 v22 a180.0 6 0 0 0 360 0 v-22" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+<ellipse cx="930.0" cy="438" rx="180.0" ry="6" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+<text x="930.0" y="459" font-size="13" font-weight="bold" fill="#059669" text-anchor="middle" >PostgreSQL 16 · row-level security</text>
+<path d="M1180 438 v22 a180.0 6 0 0 0 360 0 v-22" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+<ellipse cx="1360.0" cy="438" rx="180.0" ry="6" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+<text x="1360.0" y="459" font-size="13" font-weight="bold" fill="#059669" text-anchor="middle" >Neo4j (or in-memory graph)</text>
+<path d="M500 475 V503" fill="none" stroke="#334155" stroke-width="2.2"/>
+<path d="M930 475 V503" fill="none" stroke="#334155" stroke-width="2.2"/>
+<path d="M500 503 H1360" fill="none" stroke="#334155" stroke-width="2.2"/>
+<path d="M1360 475 V528" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="1160" y="530" width="400" height="105" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+<path d="M1160 542 a12 12 0 0 1 12 -12 h376 a12 12 0 0 1 12 12 v22 h-400 z" fill="#d97706"/>
+<path d="M1182 537 q2 8 10 10 q-8 2 -10 10 q-2 -8 -10 -10 q8 -2 10 -10 z" fill="#ffffff"/>
+<text x="1200" y="553" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Answer generation</text>
+<text x="1174" y="586" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >Groq GPT-OSS 120B → Gemini →</text>
+<text x="1174" y="606" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >extractive fallback · retries + backoff</text>
+<text x="1174" y="626" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >circuit breaker on every dependency</text>
+<rect x="730" y="530" width="400" height="105" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<path d="M730 542 a12 12 0 0 1 12 -12 h376 a12 12 0 0 1 12 12 v22 h-400 z" fill="#dc2626"/>
+<path d="M752 538 l8 3 v5 c0 5 -3.5 8 -8 10 c-4.5 -2 -8 -5 -8 -10 v-5 z" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="770" y="553" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Output guard</text>
+<text x="744" y="586" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >drops uncited or unsupported sentences</text>
+<text x="744" y="606" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >every figure must appear in a source</text>
+<text x="744" y="626" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >PII masked in the answer</text>
+<rect x="300" y="530" width="400" height="105" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+<path d="M300 542 a12 12 0 0 1 12 -12 h376 a12 12 0 0 1 12 12 v22 h-400 z" fill="#2563eb"/>
+<circle cx="322" cy="543" r="4.5" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M314 556 c0 -6 16 -6 16 0" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="340" y="553" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Cited answer</text>
+<text x="314" y="586" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >answer + [n] citations + sources</text>
+<text x="314" y="606" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >version status of each circular</text>
+<text x="314" y="626" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >"I don't know" when docs don't say</text>
+<path d="M1160 582 H1132" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<path d="M730 582 H702" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<path d="M300 582 H150 V237" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="140" y="400" font-size="13" font-weight="bold" fill="#334155" text-anchor="middle" transform="rotate(-90 140 400)">response</text>
+<text x="40" y="700" font-size="13" font-weight="bold" fill="#64748b" text-anchor="start" letter-spacing="2">PLATFORM</text>
+<rect x="40" y="712" width="370" height="105" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<path d="M40 724 a12 12 0 0 1 12 -12 h346 a12 12 0 0 1 12 12 v22 h-370 z" fill="#475569"/>
+<path d="M64 719 l-8 12 h6 l-2 9 l8 -12 h-6 z" fill="#ffffff"/>
+<text x="80" y="735" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Redis 7</text>
+<text x="54" y="768" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >answer + embedding cache</text>
+<text x="54" y="788" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >token-bucket rate limits (Lua)</text>
+<text x="54" y="808" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >shared across API processes</text>
+<rect x="430" y="712" width="370" height="105" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<path d="M430 724 a12 12 0 0 1 12 -12 h346 a12 12 0 0 1 12 12 v22 h-370 z" fill="#475569"/>
+<path d="M452 719 q2 8 10 10 q-8 2 -10 10 q-2 -8 -10 -10 q8 -2 10 -10 z" fill="#ffffff"/>
+<text x="470" y="735" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Observability</text>
+<text x="444" y="768" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >stage-level traces · audit log · cost ledger</text>
+<text x="444" y="788" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >Prometheus metrics</text>
+<text x="444" y="808" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >5 Grafana dashboards · 13 alerts</text>
+<rect x="820" y="712" width="370" height="105" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<path d="M820 724 a12 12 0 0 1 12 -12 h346 a12 12 0 0 1 12 12 v22 h-370 z" fill="#475569"/>
+<path d="M842 720 l8 3 v5 c0 5 -3.5 8 -8 10 c-4.5 -2 -8 -5 -8 -10 v-5 z" fill="none" stroke="#ffffff" stroke-width="2"/>
+<text x="860" y="735" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Evaluation</text>
+<text x="834" y="768" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >RAGAS-style metrics, offline + live</text>
+<text x="834" y="788" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >120 held-out questions, checked vs PDFs</text>
+<text x="834" y="808" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >CI regression gate (fails on a 0.03 drop)</text>
+<rect x="1210" y="712" width="370" height="105" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+<path d="M1210 724 a12 12 0 0 1 12 -12 h346 a12 12 0 0 1 12 12 v22 h-370 z" fill="#475569"/>
+<path d="M1234 719 l-8 12 h6 l-2 9 l8 -12 h-6 z" fill="#ffffff"/>
+<text x="1250" y="735" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="start" >Delivery</text>
+<text x="1224" y="768" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >non-root multi-stage Docker image</text>
+<text x="1224" y="788" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >compose stack · GitHub Actions CI</text>
+<text x="1224" y="808" font-size="14" font-weight="normal" fill="#1f2937" text-anchor="start" >AWS: EC2 + Caddy or Fargate (Terraform)</text>
+<text x="40" y="858" font-size="13" font-weight="bold" fill="#64748b" text-anchor="start" letter-spacing="2">OFFLINE INGESTION</text>
+<rect x="40" y="870" width="282" height="66" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+<text x="181.0" y="896" font-size="15" font-weight="bold" fill="#0e7490" text-anchor="middle" >127 circulars + 13 bank docs</text>
+<text x="181.0" y="918" font-size="13" font-weight="normal" fill="#334155" text-anchor="middle" >synthetic PDFs, 761 pages</text>
+<path d="M322 903 H345" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="347" y="870" width="282" height="66" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+<text x="488.0" y="896" font-size="15" font-weight="bold" fill="#0e7490" text-anchor="middle" >PyMuPDF / Docling, tables kept</text>
+<text x="488.0" y="918" font-size="13" font-weight="normal" fill="#334155" text-anchor="middle" >Markdown tables, page numbers</text>
+<path d="M629 903 H652" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="654" y="870" width="282" height="66" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+<text x="795.0" y="896" font-size="15" font-weight="bold" fill="#0e7490" text-anchor="middle" >structure-aware chunks</text>
+<text x="795.0" y="918" font-size="13" font-weight="normal" fill="#334155" text-anchor="middle" >SHA-256 incremental re-ingest</text>
+<path d="M936 903 H959" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="961" y="870" width="282" height="66" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+<text x="1102.0" y="896" font-size="15" font-weight="bold" fill="#0e7490" text-anchor="middle" >dense + BM25 vectors</text>
+<text x="1102.0" y="918" font-size="13" font-weight="normal" fill="#334155" text-anchor="middle" >bge-small via fastembed</text>
+<path d="M1243 903 H1266" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="1268" y="870" width="282" height="66" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.8"/>
+<text x="1409.0" y="896" font-size="15" font-weight="bold" fill="#0e7490" text-anchor="middle" >Qdrant + access metadata</text>
+<text x="1409.0" y="918" font-size="13" font-weight="normal" fill="#334155" text-anchor="middle" >bank · role · ACL · validity window</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3NTUzYWMzYy05Y2U5LTRlMTMtOTk2MC1lZDQxZTgwZTZkNWIAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFoLHjsXU2qYflIpXxDj2lEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4MGYwMjE1Ny0yOTI0LTQ1NjEtYTJjYS0zMTliZTI2ZjFjMjFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoWt0VNz0MKrIdc0HBMTj1LwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggnvL1VMMWMw8dxdY5wSHAWPPvjkdbEmCWBSQenK6YCzKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPcyGAFgXcHFybx/CiEi3bAAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKpV1CgQ2JNA07BqnCBVTrMjY31fsQbHZn56KwZWVeS9ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GU/oZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc1NTNhYzNjLTljZTktNGUxMy05OTYwLWVkNDFlODBlNmQ1Yi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmY5NzA2NzYxLWM4NzctNDM0YS05YWE3LTgyZjc0ZDM0MDg0MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCe8vVUwxYzDx3F1jnBIcBY8++OR1sSYJYFJB6crpgLMqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg2M87et+/egk82/zWmrhGOXPkBWqFDas/7paIp0U81DWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg71KcqMtjVIZJ30qPuZ+bGJpSbUL5Xb8X3Ig4B4YMBt10Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJtCHEP9k4rj92Kq42mWcW2tUtCaBKmpSvFhbwHed2s5GY8zZRmQtWR+p8rrH+cBrGDaA2CyP7eyutE+5XJpNI0=</c2pa:manifest></metadata></svg>
