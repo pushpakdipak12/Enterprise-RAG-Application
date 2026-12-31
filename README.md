@@ -6,7 +6,6 @@
 
 Bank staff ask in plain English. A LangGraph agent answers from regulatory circulars, the bank's own policies, a knowledge graph and the bank's database, with citations, and only from what that user's bank and role may read.
 
-[![CI](https://github.com/pushpakdipak12/Enterprise-RAG-Application/actions/workflows/ci.yml/badge.svg)](https://github.com/pushpakdipak12/Enterprise-RAG-Application/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-agent-1C3C3C?logo=langchain&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
