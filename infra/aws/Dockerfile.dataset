@@ -1,0 +1,11 @@
+# The app image plus the synthetic-rbi dataset at /dataset, for ECS Fargate (no host folder to mount).
+# Build it with the dataset folder as the context:
+#   docker build -t rbi-rag:local .                                                   # the app image first
+#   docker build -f infra/aws/Dockerfile.dataset --build-arg BASE_IMAGE=rbi-rag:local -t rbi-rag:with-data ./synthetic-rbi
+#   (dataset next to the app folder: ... ../synthetic-rbi)
+# The dataset is synthetic; never bake real bank documents into an image, use EFS or S3 for those.
+ARG BASE_IMAGE=rbi-rag:local
+FROM ${BASE_IMAGE}
+COPY --chown=10001:10001 docs /dataset/docs
+COPY --chown=10001:10001 sql /dataset/sql
+COPY --chown=10001:10001 eval /dataset/eval

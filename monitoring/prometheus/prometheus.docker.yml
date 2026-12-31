@@ -1,0 +1,29 @@
+# Prometheus for the full docker-compose stack (phase 7): scrapes the `app` service at app:8000.
+# docker-compose.yml uses this file by default (PROMETHEUS_CONFIG). When the app runs on your own
+# machine instead, set PROMETHEUS_CONFIG=prometheus.yml in .env (scrapes host.docker.internal:8000).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 30s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: rag-app
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["app:8000"]
+        labels:
+          app: rbi-rag
+    # If METRICS_TOKEN is set in the app's .env, put the same value in monitoring/prometheus/metrics_token
+    # (one line, no quotes) and uncomment:
+    # authorization:
+    #   type: Bearer
+    #   credentials_file: /etc/prometheus/metrics_token
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+# Alerts show in Prometheus (Alerts tab) and in Grafana. To send them on (mail, Slack), add an
+# Alertmanager (phase 7) and an `alerting:` block here.

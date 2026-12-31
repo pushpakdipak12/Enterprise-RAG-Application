@@ -1,0 +1,20 @@
+# keep the image small and free of local state and secrets
+.env
+.env.*
+!.env.example
+.git
+.github
+**/__pycache__
+**/*.pyc
+.pytest_cache
+data/
+*.zip
+synthetic-rbi/
+docs/
+infra/
+monitoring/
+*.md
+!README.md
+.venv
+venv
+node_modules

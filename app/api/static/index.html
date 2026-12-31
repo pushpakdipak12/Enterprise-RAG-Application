@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RBI RAG · phase 4</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1c2330; --muted:#667085; --line:#e4e7ec; --accent:#1f5fbf; --warn:#b54708; --ok:#067647; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:12px 20px; background:var(--card); border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { font-size:17px; margin:0; }
+  #health { color:var(--muted); font-size:13px; }
+  main { max-width:900px; margin:0 auto; padding:16px 16px 140px; }
+  .msg { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:12px 0; }
+  .msg.user { background:#eef4ff; border-color:#d1e0ff; }
+  .msg .who { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .answer { white-space:pre-wrap; }
+  .answer .cite { color:var(--accent); font-weight:600; }
+  .dk { color:var(--warn); }
+  .cites { margin-top:10px; border-top:1px solid var(--line); padding-top:8px; }
+  .cite-item { font-size:13px; margin:6px 0; }
+  .cite-item b { color:var(--accent); }
+  .tag { display:inline-block; font-size:11px; padding:0 6px; border-radius:8px; background:#f2f4f7; color:var(--muted); margin-left:4px; }
+  .tag.in_force, .tag.current { background:#dcfae6; color:var(--ok); }
+  .tag.superseded, .tag.withdrawn { background:#fef0c7; color:var(--warn); }
+  details summary { cursor:pointer; color:var(--muted); font-size:12px; }
+  .snippet { font-size:12px; color:#344054; background:#f9fafb; border-left:3px solid var(--line); padding:6px 8px; margin:4px 0; white-space:pre-wrap; }
+  .meta { font-size:12px; color:var(--muted); margin-top:8px; }
+  .meta a { color:var(--accent); cursor:pointer; }
+  table.trace { border-collapse:collapse; font-size:12px; margin-top:6px; width:100%; }
+  table.trace td, table.trace th { border-bottom:1px solid var(--line); padding:3px 6px; text-align:left; vertical-align:top; }
+  td.error, td.blocked { color:#b42318; font-weight:600; } td.fallback, td.skipped { color:var(--warn); } td.ok { color:var(--ok); }
+  form { position:fixed; left:0; right:0; bottom:0; background:var(--card); border-top:1px solid var(--line); padding:12px; }
+  .bar { max-width:900px; margin:0 auto; display:flex; gap:8px; }
+  textarea { flex:1; resize:none; height:56px; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:0 18px; font:inherit; cursor:pointer; }
+  button:disabled { opacity:.5; }
+  .examples { max-width:900px; margin:6px auto 0; font-size:12px; color:var(--muted); }
+  .examples a { color:var(--accent); cursor:pointer; margin-right:10px; }
+  #who { margin-left:auto; font-size:13px; display:flex; gap:8px; align-items:center; }
+  #who .pill { background:#eef4ff; color:var(--accent); border-radius:10px; padding:1px 8px; font-weight:600; }
+  #who a { color:var(--accent); cursor:pointer; }
+  .tag.private { background:#f4ebff; color:#6941c6; }
+  .tag.issued_not_yet_effective, .tag.draft_not_in_force { background:#eff8ff; color:#175cd3; }
+  #login { max-width:420px; margin:40px auto; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  #login h2 { margin:0 0 4px; font-size:18px; }
+  #login input { width:100%; font:inherit; padding:8px 10px; margin:6px 0; border:1px solid var(--line); border-radius:8px; }
+  #login button { width:100%; height:38px; margin-top:8px; }
+  #login .err { color:#b42318; font-size:13px; min-height:18px; }
+  #demo { font-size:12px; color:var(--muted); margin-top:12px; }
+  #demo a { color:var(--accent); cursor:pointer; display:block; }
+  .opts { max-width:900px; margin:6px auto 0; font-size:12px; color:var(--muted); display:flex; gap:12px; align-items:center; }
+  .opts select, .opts input { font:inherit; font-size:12px; padding:1px 4px; }
+  .hidden { display:none !important; }
+  .route { display:inline-block; font-size:11px; padding:0 7px; border-radius:8px; margin-right:4px; font-weight:600; }
+  .route.documents { background:#eff8ff; color:#175cd3; } .route.graph { background:#f4ebff; color:#6941c6; }
+  .route.sql { background:#ecfdf3; color:var(--ok); } .route.fast { background:#fffaeb; color:var(--warn); }
+  table.crag { border-collapse:collapse; font-size:12px; margin-top:6px; width:100%; }
+  table.crag td, table.crag th { border-bottom:1px solid var(--line); padding:3px 6px; text-align:left; vertical-align:top; }
+  .v-correct { color:var(--ok); } .v-ambiguous { color:var(--warn); } .v-incorrect, .v-refused { color:#b42318; }
+  .rewrite { font-size:12px; color:var(--muted); font-style:italic; margin-bottom:4px; }
+  .badge { display:inline-block; font-size:11px; padding:0 7px; border-radius:8px; margin-right:4px; font-weight:600; background:#f2f4f7; color:#344054; }
+  .badge.hit { background:#ecfdf3; color:var(--ok); } .badge.warn { background:#fffaeb; color:var(--warn); }
+  .badge.block { background:#fef3f2; color:#b42318; } .badge.model { background:#eef4ff; color:var(--accent); }
+  .fb { margin-top:6px; font-size:12px; color:#667085; } .fb button { border:1px solid #d0d5dd; background:#fff; border-radius:6px; padding:1px 8px; cursor:pointer; margin-left:4px; }
+  .fb button.on { background:#eef4ff; border-color:var(--accent); } .fb input { font-size:12px; width:260px; margin-left:6px; }
+  .guard { font-size:12px; color:var(--warn); margin:4px 0; }
+  .guard.block { color:#b42318; }
+  pre.sql { font-size:11px; background:#f9fafb; padding:6px 8px; white-space:pre-wrap; margin:4px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>RBI regulations assistant</h1>
+  <span id="health">checking index…</span>
+  <span id="who" class="hidden"></span>
+</header>
+<section id="login" class="hidden">
+  <h2>Log in</h2>
+  <div class="meta">Each user sees the shared RBI circulars their role may read, plus their own bank's internal documents.</div>
+  <input id="u" placeholder="username, e.g. trnge1000" autocomplete="username">
+  <input id="p" type="password" placeholder="password" autocomplete="current-password">
+  <div class="err" id="lerr"></div>
+  <button id="lbtn">Log in</button>
+  <div id="demo"></div>
+</section>
+<main id="chat" class="hidden">
+  <div class="msg"><div class="who">assistant</div>
+    Ask about the synthetic RBI-style circulars, how they supersede each other, or your own bank's data. Each answer shows which sources it used (documents, knowledge graph, your bank's data), the retrieval attempts, and a trace you can open. Follow-up questions use this conversation. <a id="newconv" style="cursor:pointer;color:var(--accent)">new conversation</a></div>
+</main>
+<form id="f" class="hidden">
+  <div class="bar">
+    <textarea id="q" placeholder="e.g. What is the cap on Default Loss Guarantee cover under the Digital Lending directions?"></textarea>
+    <button id="send" type="submit">Ask</button>
+  </div>
+  <div class="opts">Versions:
+    <select id="ver"><option value="auto">auto (in force; history if asked)</option><option value="current">in force only</option><option value="all">all versions</option></select>
+    as of <input id="asof" type="date" min="2014-01-01" max="2030-12-31"> <a id="clr" style="cursor:pointer;color:var(--accent)">clear</a>
+  </div>
+  <div class="examples">Try:
+    <a>What is the internal threshold for escalating a high-value cash deposit?</a>
+    <a>Within how many hours must the fraud war room be convened?</a>
+    <a>What is the due date for the Cash Transaction Report under the KYC Master Direction?</a>
+    <a>What is the subject of RBI/2026-27/SYN-013?</a>
+    <a>Which earlier instructions were repealed by RBI/2025-26/SYN-038?</a>
+    <a>Which tenant was penalised in Press Release: 2025-26/SYN-0219, and how many open fraud alerts does that tenant have in the database?</a>
+    <a>List customers whose high-risk KYC is overdue as per the periodic updation interval in force.</a>
+    <a>What is the cooling-off period for digital loans up to one year?</a>
+    <a>And for longer loans?</a>
+    <a>Will that change?</a>
+  </div>
+</form>
+<script>
+const chat = document.getElementById('chat'), q = document.getElementById('q'), send = document.getElementById('send');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// the token lives in this tab only (sessionStorage), and goes in the Authorization header
+let token = sessionStorage.getItem('rag_token');
+const authH = () => ({'Authorization': 'Bearer ' + token});
+const show = (id, on) => document.getElementById(id).classList.toggle('hidden', !on);
+// one conversation per tab until "new conversation"; the server scopes it to the logged-in user
+const newId = () => Math.random().toString(36).slice(2, 12);
+let conv = sessionStorage.getItem('rag_conv') || newId(); sessionStorage.setItem('rag_conv', conv);
+
+function loggedOut(msg) {
+  token = null; sessionStorage.removeItem('rag_token');
+  ['chat', 'f', 'who'].forEach(id => show(id, false)); show('login', true);
+  document.getElementById('lerr').textContent = msg || '';
+  fetch('/api/auth/demo-users').then(r => r.json()).then(d => {
+    document.getElementById('demo').innerHTML = 'Demo logins (password in the README):' + d.users.map(u =>
+      `<a data-u="${esc(u.username)}">${esc(u.username)} · ${esc(u.tenant)} · ${esc(u.role)}</a>`).join('');
+    document.querySelectorAll('#demo a').forEach(a => a.onclick = () => { document.getElementById('u').value = a.dataset.u; document.getElementById('p').focus(); });
+  }).catch(() => {});
+}
+
+function loggedIn(user) {
+  show('login', false); ['chat', 'f', 'who'].forEach(id => show(id, true));
+  document.getElementById('who').innerHTML = `${esc(user.name)} · <span class="pill">${esc(user.tenant_code)}</span> ${esc(user.tenant_name)} · <span class="pill">${esc(user.role)}</span> clearance ${user.clearance} · <a id="out">log out</a>`;
+  document.getElementById('out').onclick = () => loggedOut();
+  q.focus();
+}
+
+async function login() {
+  const r = await fetch('/api/auth/login', {method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({username: document.getElementById('u').value, password: document.getElementById('p').value})});
+  const d = await r.json();
+  if (!r.ok) { document.getElementById('lerr').textContent = d.detail || 'login failed'; return; }
+  token = d.access_token; sessionStorage.setItem('rag_token', token);
+  document.getElementById('p').value = '';
+  loggedIn(d.user);
+}
+document.getElementById('lbtn').onclick = login;
+document.getElementById('p').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
+document.getElementById('clr').onclick = () => { document.getElementById('asof').value = ''; };
+
+if (token) fetch('/api/me', {headers: authH()}).then(r => r.ok ? r.json().then(loggedIn) : loggedOut('Session ended, log in again.'));
+else loggedOut();
+
+fetch('/api/health').then(r => r.json()).then(h => {
+  const el = document.getElementById('health');
+  if (!h.index) { el.textContent = 'No index yet: run python -m app.ingestion.ingest'; return; }
+  el.textContent = `${h.index.docs} docs · ${h.points} chunks · embeddings: ${h.index.embed_backend} + BM25 · rerank: ${h.retrieval && h.retrieval.reranker ? h.retrieval.reranker.backend : '-'} · answers: ${h.safety ? h.safety.models.map(m => m.provider).join(' → ') : h.generator.backend} · cache: ${h.safety ? h.safety.cache.backend : '-'} · limits: ${h.safety && h.safety.rate_limits.enabled ? h.safety.rate_limits.backend : 'off'}`;
+}).catch(() => {});
+
+document.querySelectorAll('.examples a').forEach(a => a.onclick = () => { q.value = a.textContent; q.focus(); });
+document.getElementById('newconv').onclick = () => { conv = newId(); sessionStorage.setItem('rag_conv', conv);
+  add('<div class="who">assistant</div><span class="meta">New conversation: follow-ups start fresh.</span>'); };
+q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('f').requestSubmit(); } });
+
+function add(html, cls='') { const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; chat.appendChild(d); window.scrollTo(0, document.body.scrollHeight); return d; }
+
+document.getElementById('f').onsubmit = async e => {
+  e.preventDefault();
+  const question = q.value.trim(); if (!question) return;
+  add(`<div class="who">you</div>${esc(question)}`, 'user');
+  q.value = ''; send.disabled = true;
+  const box = add('<div class="who">assistant</div><span class="meta">searching…</span>');
+  try {
+    const body = {question, conversation_id: conv, version: document.getElementById('ver').value};
+    const asof = document.getElementById('asof').value; if (asof) body.as_of = asof;
+    const r = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json', ...authH()}, body: JSON.stringify(body)});
+    const d = await r.json();
+    if (r.status === 401) { loggedOut('Session ended, log in again.'); return; }
+    if (r.status === 429) { box.innerHTML = `<div class="who">assistant · <span class="badge block">rate limited</span></div><span class="dk">${esc(d.detail)}</span><div class="meta">limit ${esc(d.limit)} per ${esc(d.scope)} · request <code>${esc(d.request_id)}</code></div>`; return; }
+    if (r.status === 413) { box.innerHTML = `<div class="who">assistant</div><span class="dk">${esc(d.detail)}</span>`; return; }
+    if (r.status === 503) throw new Error(d.detail || 'a service is temporarily unavailable');
+    if (!r.ok) throw new Error(typeof d.detail === 'string' ? d.detail : r.statusText);
+    render(box, d);
+  } catch (err) {
+    box.innerHTML = `<div class="who">assistant</div><span class="dk">Error: ${esc(err.message)}</span>`;
+  } finally { send.disabled = false; q.focus(); }
+};
+
+function render(box, d) {
+  const ans = esc(d.answer).replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, '<span class="cite">[$1]</span>');
+  const cites = d.citations.map(c => c.source === 'graph' ? `
+    <div class="cite-item"><span class="route graph">graph</span> ${esc(c.doc_id)} · ${esc(c.ref_no)} <span class="tag ${esc(c.status)}">${esc(c.status)}</span>${c.private ? ' <span class="tag private">internal · own bank</span>' : ''}<br>${esc(c.title)}</div>` : `
+    <div class="cite-item"><b>[${c.n}]</b> ${esc(c.doc_id)} · ${esc(c.ref_no)} · page ${c.page}${c.paragraph ? ', para ' + esc(c.paragraph) : ''}
+      <span class="tag ${esc(c.status)}">${esc(c.status)}${c.status === 'superseded' && c.superseded_by_ref ? ' by ' + esc(c.superseded_by_ref) + ' on ' + esc(c.superseded_on) : ''}</span>${c.private ? ' <span class="tag private">internal · own bank</span>' : ''} <span class="tag">score ${c.score}</span><br>
+      ${esc(c.title)}
+      <details><summary>passage</summary><div class="snippet">${esc(c.snippet)}…</div></details></div>`).join('');
+  const plan = d.plan || {routes: []};
+  const routes = plan.routes.map(r => `<span class="route ${esc(r)}">${esc(r)}</span>`).join('') + (plan.fast ? '<span class="route fast">fast path</span>' : '');
+  const atts = (d.crag && d.crag.attempts) || [];
+  const crag = atts.length ? `<details ${atts.length > 1 ? 'open' : ''}><summary>retrieval attempts: ${atts.length} (max ${1 + d.crag.max_retries}), answer from attempt ${esc(d.crag.chosen)}</summary>
+    <table class="crag"><tr><th>#</th><th>query</th><th>grade</th><th>verdict</th><th>next</th></tr>${atts.map(a => `<tr><td>${a.n}</td><td>${esc(a.query)}</td>
+      <td>${a.grader && a.grader.startsWith('skipped') ? esc(a.grader) : (a.best_grade ?? 0).toFixed(2) + ' (' + esc(a.grader) + ')'}</td>
+      <td class="v-${esc(a.verdict)}">${esc(a.verdict)}${a.reason ? ' · ' + esc(a.reason) : ''}</td>
+      <td>${a.rewrite_next ? 'rewrite: ' + esc(a.rewrite_next.method) : ''}</td></tr>`).join('')}</table></details>` : '';
+  const sq = d.sql ? `<details><summary>your bank's data: ${d.sql.ok ? esc(d.sql.template) + ' · ' + esc(d.sql.backend) : 'not used (' + esc(d.sql.refused) + ')'}</summary>
+    ${(d.sql.queries || []).map(x => `<pre class="sql">${esc(x.sql)}\n-- scoped to your tenant · ${x.row_count} row(s)${x.truncated ? ', cut' : ''}</pre>`).join('')}${d.sql.detail ? '<div class="meta">' + esc(d.sql.detail) + '</div>' : ''}</details>` : '';
+  const gr = d.graph ? `<details><summary>knowledge graph: ${esc(d.graph.intent)} · ${esc(d.graph.backend)}</summary><div class="snippet">${esc((d.graph.facts || []).join('\n'))}</div></details>` : '';
+  const mem = d.memory && d.memory.follow_up ? `<div class="rewrite">follow-up read as: ${esc(d.resolved_question)}</div>` : '';
+  const r = d.retrieval || {};
+  // phase 5: cache, model, guardrail and degraded notes
+  const g = d.guardrails || {}, gi = g.input || {}, go = g.output || {};
+  const ca = d.cache || {};
+  const md = (d.models && (d.models.synthesis || d.models.documents)) || (d.generator && d.generator.backend !== 'none' ? {provider: d.generator.backend, model: d.generator.model, fallbacks: d.generator.fallbacks} : null);
+  const badges = (d.blocked ? `<span class="badge block">blocked: ${esc(gi.reason)}</span>` : '')
+    + (ca.hit ? `<span class="badge hit">cached · ${esc(ca.backend)} · ${Math.round(ca.age_s || 0)} s old</span>` : (ca.used === false ? '' : (ca.backend ? `<span class="badge">cache miss</span>` : '')))
+    + (md && md.provider && md.provider !== 'none' ? `<span class="badge model">${esc(md.provider)}${md.model ? ' · ' + esc(md.model) : ''}${md.fallbacks && md.fallbacks.length ? ' (after ' + esc(md.fallbacks.join(', ')) + ' failed)' : ''}</span>` : '')
+    + ((d.degraded || []).length ? `<span class="badge warn">degraded</span>` : '');
+  const notes = [];
+  if (gi.notes) gi.notes.forEach(n => notes.push(esc(n)));
+  if (go.action === 'rewrite') notes.push('removed sentences the sources don\'t support: ' + esc((go.unsupported || []).join(' | ')));
+  if (go.action === 'refuse') notes.push('answer withheld: not supported by the sources');
+  if (go.action === 'flag') notes.push('some sentences are not supported by the sources');
+  (go.notes || []).filter(n => n.startsWith('masked') || n.startsWith('removed citations')).forEach(n => notes.push(esc(n)));
+  if ((g.context_dropped || []).length) notes.push(`dropped ${g.context_dropped.length} passage(s) that contained instructions`);
+  (d.degraded || []).forEach(n => notes.push(esc(n)));
+  const guard = notes.length ? `<div class="guard ${d.blocked || go.action === 'refuse' ? 'block' : ''}">${notes.join('<br>')}</div>` : '';
+  box.innerHTML = `<div class="who">assistant · ${routes}${badges}</div>${mem}
+    <div class="answer ${d.knows ? '' : 'dk'}">${ans}</div>${guard}
+    ${cites ? `<div class="cites">${cites}</div>` : ''}
+    ${crag}${gr}${sq}
+    <div class="meta">${r.version ? verNote(r.version) + ' · ' : ''}${r.mode ? 'retrieval ' + esc(r.mode) + ' · rerank ' + esc(r.reranker) + ' · ' : ''}route by ${esc(plan.source)} · request <code>${esc(d.request_id || '-')}</code> · trace <code>${esc(d.trace_id)}</code> · ${d.latency_ms} ms${costNote(d.cost)} · <a data-t="${esc(d.trace_id)}">show trace</a></div>
+    ${d.blocked ? '' : `<div class="fb">Was this answer useful? <button data-r="up" title="useful">&#128077;</button><button data-r="down" title="not useful">&#128078;</button><input placeholder="optional comment (no personal data)" maxlength="500"><span class="fb-msg"></span></div>`}
+    <div class="trace-box"></div>`;
+  box.querySelector('a[data-t]').onclick = ev => showTrace(ev.target.dataset.t, box.querySelector('.trace-box'));
+  box.querySelectorAll('.fb button').forEach(b => b.onclick = () => sendFeedback(d.trace_id, b, box));
+}
+
+// phase 6: cost of the answer and thumbs up/down, linked to the trace id
+function costNote(c) {
+  if (!c || !c.llm_calls) return '';
+  return ` · ${c.llm_calls} LLM call${c.llm_calls > 1 ? 's' : ''}, ${c.tokens_in + c.tokens_out} tokens, $${Number(c.cost_usd).toFixed(5)}${c.unpriced_calls ? ' (some unpriced)' : ''}`;
+}
+
+async function sendFeedback(traceId, btn, box) {
+  const fb = box.querySelector('.fb'), msg = fb.querySelector('.fb-msg');
+  const comment = fb.querySelector('input').value.trim();
+  const r = await fetch('/api/feedback', {method:'POST', headers:{'Content-Type':'application/json', ...authH()},
+    body: JSON.stringify({trace_id: traceId, rating: btn.dataset.r, comment: comment || null})});
+  if (r.ok) {
+    fb.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+    msg.textContent = ' thanks, saved';
+  } else {
+    msg.textContent = ' could not save (' + r.status + ')';
+  }
+}
+
+function verNote(v) {
+  if (!v) return '';
+  if (v.mode === 'as_of') return `versions as of ${esc(v.as_of)}${v.source === 'question' ? ' (from the question)' : ''}`;
+  if (v.mode === 'all') return v.source === 'history_cue' ? 'all versions (the question asks about history)'
+    : v.source === 'named_document' ? 'all versions (an older circular was named)' : 'all versions';
+  return 'documents in force only';
+}
+
+async function showTrace(id, el) {
+  if (el.innerHTML) { el.innerHTML = ''; return; }
+  const d = await (await fetch('/api/trace/' + id, {headers: authH()})).json();
+  const spans = (d.records || []).filter(r => r.type === 'span').sort((a, b) => a.start - b.start);
+  el.innerHTML = `<table class="trace"><tr><th>stage</th><th>status</th><th>ms</th><th>details</th></tr>${
+    spans.map(s => `<tr><td>${esc(s.stage)}${s.attempt > 1 ? ' #' + s.attempt : ''}<br><span class="meta">${esc(s.tenant_id)} · ${esc(s.role)}</span></td><td class="${esc(s.status)}">${esc(s.status)}</td><td>${s.latency_ms}</td>
+      <td>${esc(JSON.stringify(s.meta))}${s.error ? '<br>' + esc(s.error.split('\n')[0]) : ''}</td></tr>`).join('')}</table>`;
+}
+</script>
+</body>
+</html>

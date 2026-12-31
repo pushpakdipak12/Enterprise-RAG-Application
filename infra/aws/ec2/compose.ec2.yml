@@ -1,0 +1,120 @@
+# One EC2 instance running the app with docker compose (the low-cost path; see infra/aws/README.md).
+# Vectors live in Qdrant Cloud (QDRANT_URL + QDRANT_API_KEY in .env), so no Qdrant container here.
+#
+#   cd ~/rbi-rag && alias dc='docker compose --env-file .env -f infra/aws/ec2/compose.ec2.yml'
+#   dc up -d --build
+#   dc --profile monitoring up -d          # + Prometheus and Grafana
+#
+# Run it from the app folder with --env-file .env (compose would otherwise look for .env next to this
+# file). Relative paths below are relative to this file. Caddy terminates HTTPS with a free
+# Let's Encrypt certificate when SITE_ADDRESS is a domain that points at this instance, else serves :80.
+name: rbi-rag
+
+services:
+  app:
+    build:
+      context: ../../..
+    image: ${APP_IMAGE:-rbi-rag:local}
+    init: true
+    restart: unless-stopped
+    env_file:
+      - path: ../../../.env
+        required: true
+    environment:
+      DATA_DIR: /app/data
+      DOCS_DIR: /dataset/docs
+      CATALOG_PATH: /dataset/docs/catalog.json
+      DIRECTORY_DIR: /dataset/sql/data
+      FACTS_PATH: /dataset/docs/facts_timeline.csv
+      TENANT_DOCS_DIR: /app/tenant_docs
+      TENANT_CATALOG_PATH: /app/tenant_docs/catalog.json
+      QA_TESTSET_PATH: /dataset/eval/qa_testset.jsonl
+      MODEL_CACHE_DIR: /models
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: ${EC2_DATABASE_URL:-postgresql://rag_app:${RAG_APP_DB_PASSWORD:-rag_app_local_only}@postgres:5432/ragbank}
+      FORWARDED_ALLOW_IPS: "*"          # only Caddy can reach the app (no published port)
+    volumes:
+      # the dataset inside the app folder; elsewhere: EC2_DATASET_DIR=/absolute/path/synthetic-rbi in .env
+      - ${EC2_DATASET_DIR:-../../../synthetic-rbi}:/dataset:ro
+      - app_data:/app/data
+      - models:/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    expose: ["8000"]
+    logging: &logs
+      driver: json-file
+      options: {max-size: "20m", max-file: "5"}
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [app]
+    logging: *logs
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [pg_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: *logs
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    logging: *logs
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    command: ["--config.file=/etc/prometheus/prometheus.docker.yml", "--storage.tsdb.retention.time=7d"]
+    volumes:
+      - ../../../monitoring/prometheus:/etc/prometheus:ro
+      - prom_data:/prometheus
+    ports: ["127.0.0.1:9090:9090"]     # reach it with an SSH tunnel, never open it to the internet
+    logging: *logs
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    profiles: ["monitoring"]
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me-now}   # set GRAFANA_ADMIN_PASSWORD in .env
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/overview.json
+    volumes:
+      - ../../../monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../../../monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports: ["127.0.0.1:3000:3000"]     # SSH tunnel: ssh -L 3000:localhost:3000 ec2-user@<ip>
+    logging: *logs
+
+volumes:
+  app_data:
+  models:
+  pg_data:
+  caddy_data:
+  caddy_config:
+  prom_data:
+  grafana_data:

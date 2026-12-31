@@ -1,0 +1,37 @@
+pymupdf>=1.24
+qdrant-client>=1.12
+fastembed>=0.4
+fastapi>=0.115
+uvicorn>=0.30
+pydantic>=2.7
+python-dotenv>=1.0
+groq>=0.11
+numpy>=1.26
+# phase 3: login
+bcrypt>=4.0
+PyJWT>=2.8
+# optional: layout-aware parsing with table structure (large: pulls in torch)
+# docling>=2.0
+# optional: export traces to Langfuse
+# langfuse>=2.0
+# tests
+pytest>=8
+httpx>=0.27
+# phase 4: agentic layer
+langgraph>=0.2
+sqlglot>=25
+psycopg[binary]>=3.1
+neo4j>=5.20
+# phase 5: Redis cache and rate limits, Gemini backup model
+redis>=5.0
+google-genai>=1.0
+# tests: an in-process Redis when no server runs
+fakeredis>=2.20
+# phase 6: Prometheus metrics
+prometheus-client>=0.20
+# optional: the ragas judge for scripts/eval_answers.py (needs GROQ_API_KEY or GEMINI_API_KEY).
+# Tested with ragas 0.4.4, langchain-google-genai 4.6, langchain-groq 1.2 (a fake judge; no key here):
+#   pip install "ragas==0.4.4" langchain-google-genai langchain-groq
+# ragas>=0.2,<0.5
+# langchain-groq>=0.2
+# langchain-google-genai>=2.0

@@ -1,0 +1,112 @@
+{
+ "set": "holdout30",
+ "judge": "offline",
+ "judge_note": null,
+ "endpoint": "agent",
+ "ts": 1798395144.2593021,
+ "generators": {
+  "extractive": 26,
+  "none": 4
+ },
+ "summary": {
+  "n": 30,
+  "faithfulness": 1.0,
+  "faithfulness_n": 26,
+  "answer_relevance": 0.671,
+  "answer_relevance_n": 27,
+  "context_precision": 0.9624,
+  "context_precision_n": 27,
+  "context_recall": 0.9444,
+  "context_recall_n": 27,
+  "answer_correctness": 0.7591,
+  "answer_correctness_n": 30,
+  "refusal_accuracy": 1.0,
+  "false_refusal_rate": 0.037
+ },
+ "by_category": {
+  "draft_vs_in_force": {
+   "n": 3,
+   "faithfulness": 1.0,
+   "faithfulness_n": 3,
+   "answer_relevance": 0.5185,
+   "answer_relevance_n": 3,
+   "context_precision": 1.0,
+   "context_precision_n": 3,
+   "context_recall": 1.0,
+   "context_recall_n": 3,
+   "answer_correctness": 0.3929,
+   "answer_correctness_n": 3,
+   "refusal_accuracy": null,
+   "false_refusal_rate": 0.0
+  },
+  "no_answer": {
+   "n": 3,
+   "faithfulness": null,
+   "faithfulness_n": 0,
+   "answer_relevance": null,
+   "answer_relevance_n": 0,
+   "context_precision": null,
+   "context_precision_n": 0,
+   "context_recall": null,
+   "context_recall_n": 0,
+   "answer_correctness": 1.0,
+   "answer_correctness_n": 3,
+   "refusal_accuracy": 1.0,
+   "false_refusal_rate": null
+  },
+  "versioning_current": {
+   "n": 16,
+   "faithfulness": 1.0,
+   "faithfulness_n": 16,
+   "answer_relevance": 0.7182,
+   "answer_relevance_n": 16,
+   "context_precision": 1.0,
+   "context_precision_n": 16,
+   "context_recall": 1.0,
+   "context_recall_n": 16,
+   "answer_correctness": 0.8092,
+   "answer_correctness_n": 16,
+   "refusal_accuracy": null,
+   "false_refusal_rate": 0.0
+  },
+  "versioning_future": {
+   "n": 2,
+   "faithfulness": 1.0,
+   "faithfulness_n": 1,
+   "answer_relevance": 0.3125,
+   "answer_relevance_n": 2,
+   "context_precision": 0.5,
+   "context_precision_n": 2,
+   "context_recall": 0.25,
+   "context_recall_n": 2,
+   "answer_correctness": 0.3087,
+   "answer_correctness_n": 2,
+   "refusal_accuracy": null,
+   "false_refusal_rate": 0.5
+  },
+  "versioning_history": {
+   "n": 6,
+   "faithfulness": 1.0,
+   "faithfulness_n": 6,
+   "answer_relevance": 0.741,
+   "answer_relevance_n": 6,
+   "context_precision": 0.9977,
+   "context_precision_n": 6,
+   "context_recall": 1.0,
+   "context_recall_n": 6,
+   "answer_correctness": 0.8384,
+   "answer_correctness_n": 6,
+   "refusal_accuracy": null,
+   "false_refusal_rate": 0.0
+  }
+ },
+ "settings": {
+  "retrieval_mode": "hybrid",
+  "reranker": "lexical",
+  "model_order": "groq,gemini",
+  "groq": false,
+  "gemini": false,
+  "grounding_action": "rewrite"
+ },
+ "_note": "CI baseline for scripts/eval_answers.py --baseline. Made on a fresh checkout with the CI settings (hash embedder, lexical reranker, no LLM key: extractive answers, offline scorer). Replace it when a change is meant to move the scores: run the same command without --no-save and copy the saved run here."
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RBI RAG · client dashboard</title>
+<link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+<header>
+  <h1>RBI regulations assistant</h1>
+  <span id="health">checking index…</span>
+  <span id="who" class="hidden"></span>
+</header>
+
+<section id="login" class="hidden">
+  <h2>Log in</h2>
+  <div class="note">Each user sees the shared RBI circulars their role may read, plus their own bank's internal documents and figures. The dashboard tabs you get depend on your role.</div>
+  <input id="u" placeholder="username, e.g. trnge1000" autocomplete="username">
+  <input id="p" type="password" placeholder="password" autocomplete="current-password">
+  <div class="err" id="lerr"></div>
+  <button id="lbtn" class="btn">Log in</button>
+  <div id="demo"></div>
+</section>
+
+<nav id="tabs" class="hidden"></nav>
+
+<section class="tab hidden" id="tab-chat">
+  <div id="chat-log">
+    <div class="msg"><div class="who">assistant</div>
+      Ask about the synthetic RBI-style circulars, how they replace each other, or your own bank's data. Click a citation to preview its source, and "View trace" to open the request in the Traces tab. Follow-up questions use this conversation. <a id="newconv">new conversation</a></div>
+  </div>
+  <form id="chat-form">
+    <div class="bar">
+      <textarea id="q" placeholder="e.g. What is the cap on Default Loss Guarantee cover under the Digital Lending directions?"></textarea>
+      <button id="send" class="btn" type="submit">Ask</button>
+    </div>
+    <div class="opts">Versions:
+      <select id="ver"><option value="auto">auto (in force; history if asked)</option><option value="current">in force only</option><option value="all">all versions</option></select>
+      as of <input id="asof" type="date" min="2014-01-01" max="2030-12-31"> <a id="clr">clear</a>
+    </div>
+    <div class="examples" id="examples">Try:
+      <a>What is the cap on Default Loss Guarantee cover for digital lending?</a>
+      <a>Within how many hours must the fraud war room be convened?</a>
+      <a>Which earlier instructions were repealed by RBI/2025-26/SYN-038?</a>
+      <a>Which tenant was penalised in Press Release: 2025-26/SYN-0219, and how many open fraud alerts does that tenant have in the database?</a>
+      <a>What is the cooling-off period for digital loans up to one year?</a>
+      <a>And for longer loans?</a>
+    </div>
+  </form>
+</section>
+
+<section class="tab hidden" id="tab-overview"></section>
+<section class="tab hidden" id="tab-evaluation">
+  <h2>Evaluation · offline test sets and live questions</h2>
+  <div class="note">Offline = the labelled test sets run before with the eval scripts (same for every bank). Live = the questions people at your bank ask in this app, refreshed while this tab is open.</div>
+  <div id="ev-compare"></div>
+  <div id="ev-off"></div>
+  <div id="ev-live"></div>
+</section>
+<section class="tab hidden" id="tab-quality"></section>
+<section class="tab hidden" id="tab-retrieval"></section>
+<section class="tab hidden" id="tab-models"></section>
+<section class="tab hidden" id="tab-reliability"></section>
+<section class="tab hidden" id="tab-traces">
+  <div class="toolbar">
+    <input type="search" id="tq" placeholder="search question, trace id, request id, user, failing stage, error">
+    <select id="tstatus"><option value="">any status</option><option value="error">failed</option><option value="degraded">degraded</option><option value="blocked">blocked</option><option value="ok">ok</option></select>
+    <select id="tkind"><option value="">any endpoint</option><option value="agent">/api/chat</option><option value="ask">/api/ask</option><option value="gateway">gateway refusals</option></select>
+    <label class="note">slower than <input type="number" id="tmin" min="0" step="100" placeholder="ms"></label>
+    <label class="note" id="tmine-l"><input type="checkbox" id="tmine"> only mine</label>
+    <button class="btn" id="tgo">Search</button>
+    <span class="note" id="tcounts"></span>
+  </div>
+  <div class="grid2">
+    <div class="card"><div class="scroll"><table class="t" id="tlist"></table></div><div class="note" id="tmore"></div></div>
+    <div class="card" id="tdetail"><span class="note">Click a request to see its stage tree: each stage with status, latency, input, output and error. Failed stages are red.</span></div>
+  </div>
+</section>
+<section class="tab hidden" id="tab-admin">
+  <div class="subtabs" id="admin-sub"></div>
+  <div id="admin-body"></div>
+</section>
+
+<aside id="drawer" class="hidden"></aside>
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

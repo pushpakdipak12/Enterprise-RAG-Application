@@ -1,0 +1,162 @@
+# The whole stack (phase 7): app + Qdrant + Postgres + Redis + Prometheus + Grafana (+ Neo4j, optional).
+#
+#   cp .env.example .env              # then set JWT_SECRET (and GROQ_API_KEY, QDRANT_URL/QDRANT_API_KEY for Qdrant Cloud)
+#   docker compose build app
+#   docker compose up -d                                    # everything except Neo4j
+#   docker compose run --rm app setup-db --admin-url postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/postgres
+#   docker compose run --rm app ingest                      # build the index (once; skips unchanged files later)
+#   open http://localhost:8000                              # dashboard;  Grafana http://localhost:3000
+#   docker compose --profile graph up -d neo4j              # optional Neo4j for the knowledge graph
+#
+# Only some services, with the app on your own machine as before (phases 4-6):
+#   docker compose up -d redis postgres                      # and PROMETHEUS_CONFIG=prometheus.yml in .env
+#   docker compose up -d prometheus grafana                  # scrapes host.docker.internal:8000
+#
+# Dataset: DATASET_DIR is the synthetic-rbi folder, mounted read-only at /dataset. Default ../synthetic-rbi
+# (next to the app folder); if it is inside the app folder, put DATASET_DIR=./synthetic-rbi in .env.
+# The container's own paths (DOCS_DIR=/dataset/docs ...) are set below and win over the ones in .env,
+# so a .env written for running on Windows works here unchanged.
+#
+# Secrets come only from the environment / .env. The passwords below are local-demo defaults for
+# services that listen on this machine only: change them (POSTGRES_PASSWORD, GRAFANA_ADMIN_PASSWORD,
+# NEO4J_AUTH) before anything else can reach them.
+name: rbi-rag
+
+x-restart: &restart
+  restart: unless-stopped
+
+services:
+  app:
+    <<: *restart
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ${APP_IMAGE:-rbi-rag:local}
+    init: true
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /app/data
+      DOCS_DIR: /dataset/docs
+      CATALOG_PATH: /dataset/docs/catalog.json
+      DIRECTORY_DIR: /dataset/sql/data
+      FACTS_PATH: /dataset/docs/facts_timeline.csv
+      TENANT_DOCS_DIR: /app/tenant_docs
+      TENANT_CATALOG_PATH: /app/tenant_docs/catalog.json
+      QA_TESTSET_PATH: /dataset/eval/qa_testset.jsonl
+      MODEL_CACHE_DIR: /models
+      # Qdrant Cloud if QDRANT_URL is set in .env, else the qdrant service below
+      QDRANT_URL: ${QDRANT_URL:-http://qdrant:6333}
+      REDIS_URL: ${DOCKER_REDIS_URL:-redis://redis:6379/0}
+      # the app's own login role, made by `setup-db` (never the postgres superuser)
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-postgresql://rag_app:rag_app_local_only@postgres:5432/ragbank}
+      NEO4J_URI: ${DOCKER_NEO4J_URI:-}
+      INGEST_ON_START: ${INGEST_ON_START:-false}
+      # secrets: from .env (env_file above) or your shell; never written into the image
+      JWT_SECRET: ${JWT_SECRET:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      QDRANT_API_KEY: ${QDRANT_API_KEY:-}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-*}
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    volumes:
+      - ${DATASET_DIR:-../synthetic-rbi}:/dataset:ro
+      - app_data:/app/data
+      - models:/models
+    depends_on:
+      qdrant:
+        condition: service_started
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+  qdrant:
+    <<: *restart
+    image: qdrant/qdrant:${QDRANT_VERSION:-v1.21.0}   # keep within one minor version of qdrant-client
+    ports:
+      - "127.0.0.1:${QDRANT_PORT:-6333}:6333"   # REST + web UI at http://localhost:6333/dashboard
+      - "127.0.0.1:${QDRANT_GRPC_PORT:-6334}:6334"   # gRPC
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  postgres:
+    <<: *restart
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}   # local demo default; the app logs in as rag_app
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    <<: *restart
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+
+  neo4j:
+    <<: *restart
+    image: neo4j:5-community
+    profiles: ["graph"]
+    environment:
+      NEO4J_AUTH: ${NEO4J_AUTH:-neo4j/rag-demo-password}   # set NEO4J_PASSWORD in .env to match
+    ports:
+      - "127.0.0.1:7474:7474"   # browser at http://localhost:7474
+      - "127.0.0.1:7687:7687"   # bolt
+    volumes:
+      - neo4j_data:/data
+
+  prometheus:
+    <<: *restart
+    image: prom/prometheus:v3.5.0
+    # prometheus.docker.yml scrapes the app service; prometheus.yml scrapes an app on your machine
+    command: ["--config.file=/etc/prometheus/${PROMETHEUS_CONFIG:-prometheus.docker.yml}", "--storage.tsdb.retention.time=15d", "--web.enable-lifecycle"]
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+      - prom_data:/prometheus
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # the app on your machine (Linux needs this; Docker Desktop has it)
+
+  grafana:
+    <<: *restart
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-rag-demo-grafana}   # local demo default: change it
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/overview.json
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+volumes:
+  app_data:
+  models:
+  qdrant_storage:
+  pg_data:
+  neo4j_data:
+  prom_data:
+  grafana_data:

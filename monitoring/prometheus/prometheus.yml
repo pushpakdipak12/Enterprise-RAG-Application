@@ -1,0 +1,32 @@
+# Prometheus for the RBI RAG app (phase 6).
+#   docker compose up -d prometheus grafana      # Prometheus on http://localhost:9090
+# The app runs on your machine (uvicorn on port 8000); from inside Docker that is
+# host.docker.internal (Docker Desktop on Windows and Mac; docker-compose.yml maps it on Linux too).
+# Without Docker: ./prometheus --config.file=monitoring/prometheus/prometheus.yml and change the
+# target to localhost:8000 (and rule_files to monitoring/prometheus/alerts.yml).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 30s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: rag-app
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["host.docker.internal:8000"]
+        labels:
+          app: rbi-rag
+    # If METRICS_TOKEN is set in the app's .env, put the same value in monitoring/prometheus/metrics_token
+    # (one line, no quotes) and uncomment:
+    # authorization:
+    #   type: Bearer
+    #   credentials_file: /etc/prometheus/metrics_token
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+# Alerts show in Prometheus (Alerts tab) and in Grafana. To send them on (mail, Slack), add an
+# Alertmanager (phase 7) and an `alerting:` block here.

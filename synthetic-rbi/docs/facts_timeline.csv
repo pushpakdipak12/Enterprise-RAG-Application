@@ -1,0 +1,272 @@
+topic,fact_key,parameter,stage,value,set_by_doc_id,set_by_ref_no,issue_date,effective_date,status,paragraph
+KYC,kyc_high,periodic updation interval for high-risk customers,0,24 months,SYNDOC-004,RBI/2021-22/SYN-027,2022-03-13,2022-03-13,superseded,6.2
+KYC,kyc_high,periodic updation interval for high-risk customers,2,18 months,SYNDOC-095,RBI/2025-26/SYN-038,2025-08-23,2025-08-23,in_force,6.2
+KYC,kyc_high,periodic updation interval for high-risk customers,4,12 months,SYNDOC-119,SYN-DRAFT/DoR/KYC/2026-27,2026-10-02,,draft_not_in_force,3.2
+KYC,kyc_medium,periodic updation interval for medium-risk customers,0,96 months,SYNDOC-004,RBI/2021-22/SYN-027,2022-03-13,2022-03-13,superseded,6.2
+KYC,kyc_medium,periodic updation interval for medium-risk customers,1,84 months,SYNDOC-025,RBI/2023-24/SYN-028,2023-05-14,2023-08-12,superseded,3.1
+KYC,kyc_medium,periodic updation interval for medium-risk customers,2,84 months,SYNDOC-095,RBI/2025-26/SYN-038,2025-08-23,2025-08-23,in_force,6.2
+KYC,kyc_medium,periodic updation interval for medium-risk customers,4,72 months,SYNDOC-119,SYN-DRAFT/DoR/KYC/2026-27,2026-10-02,,draft_not_in_force,3.2
+KYC,kyc_low,periodic updation interval for low-risk customers,0,120 months,SYNDOC-004,RBI/2021-22/SYN-027,2022-03-13,2022-03-13,superseded,6.2
+KYC,kyc_low,periodic updation interval for low-risk customers,2,120 months,SYNDOC-095,RBI/2025-26/SYN-038,2025-08-23,2025-08-23,in_force,6.2
+KYC,ctr_cash,"cash transaction reporting threshold (single or integrally connected, in a month)",0,"Rs 10,00,000",SYNDOC-004,RBI/2021-22/SYN-027,2022-03-13,2022-03-13,superseded,9.1
+KYC,ctr_cash,"cash transaction reporting threshold (single or integrally connected, in a month)",2,"Rs 10,00,000",SYNDOC-095,RBI/2025-26/SYN-038,2025-08-23,2025-08-23,in_force,9.1
+KYC,ctr_cash,"cash transaction reporting threshold (single or integrally connected, in a month)",4,"Rs 5,00,000",SYNDOC-119,SYN-DRAFT/DoR/KYC/2026-27,2026-10-02,,draft_not_in_force,6.1
+KYC,ctr_due,due date for the Cash Transaction Report (CTR),0,15th day of the succeeding month,SYNDOC-004,RBI/2021-22/SYN-027,2022-03-13,2022-03-13,superseded,9.1
+KYC,ctr_due,due date for the Cash Transaction Report (CTR),2,7th day of the succeeding month,SYNDOC-095,RBI/2025-26/SYN-038,2025-08-23,2025-08-23,in_force,9.1
+KYC,str_time,time for filing a Suspicious Transaction Report (STR) after reaching a conclusion of suspicion,0,7 working days,SYNDOC-004,RBI/2021-22/SYN-027,2022-03-13,2022-03-13,superseded,9.2
+KYC,str_time,time for filing a Suspicious Transaction Report (STR) after reaching a conclusion of suspicion,2,7 working days,SYNDOC-095,RBI/2025-26/SYN-038,2025-08-23,2025-08-23,in_force,9.2
+KYC,str_time,time for filing a Suspicious Transaction Report (STR) after reaching a conclusion of suspicion,3,3 working days,SYNDOC-111,RBI/2026-27/SYN-014,2026-06-25,2027-01-01,issued_not_yet_effective,3.1
+KYC,small_acc,aggregate credit limit in a financial year for small accounts,0,"Rs 1,00,000",SYNDOC-004,RBI/2021-22/SYN-027,2022-03-13,2022-03-13,superseded,7.4
+KYC,small_acc,aggregate credit limit in a financial year for small accounts,2,"Rs 2,00,000",SYNDOC-095,RBI/2025-26/SYN-038,2025-08-23,2025-08-23,in_force,7.4
+KYC,retention,record retention period after the business relationship ends,0,5 years,SYNDOC-004,RBI/2021-22/SYN-027,2022-03-13,2022-03-13,superseded,8.3
+KYC,retention,record retention period after the business relationship ends,2,8 years,SYNDOC-095,RBI/2025-26/SYN-038,2025-08-23,2025-08-23,in_force,8.3
+KYC,retention,record retention period after the business relationship ends,4,10 years,SYNDOC-119,SYN-DRAFT/DoR/KYC/2026-27,2026-10-02,,draft_not_in_force,5.3
+DL,cool_short,minimum cooling-off period for loans of tenor up to one year,0,1 day,SYNDOC-018,RBI/2022-23/SYN-043,2022-11-22,2022-11-22,superseded,5.3
+DL,cool_short,minimum cooling-off period for loans of tenor up to one year,2,1 day,SYNDOC-096,RBI/2025-26/SYN-041,2025-09-02,2025-09-02,in_force,5.3
+DL,cool_short,minimum cooling-off period for loans of tenor up to one year,3,3 days,SYNDOC-127,RBI/2026-27/SYN-147,2026-12-18,2027-04-01,issued_not_yet_effective,3.1
+DL,cool_long,minimum cooling-off period for loans of tenor above one year,0,3 days,SYNDOC-018,RBI/2022-23/SYN-043,2022-11-22,2022-11-22,superseded,5.3
+DL,cool_long,minimum cooling-off period for loans of tenor above one year,2,3 days,SYNDOC-096,RBI/2025-26/SYN-041,2025-09-02,2025-09-02,in_force,5.3
+DL,cool_long,minimum cooling-off period for loans of tenor above one year,3,5 days,SYNDOC-127,RBI/2026-27/SYN-147,2026-12-18,2027-04-01,issued_not_yet_effective,3.2
+DL,fldg,cap on Default Loss Guarantee (DLG) cover as a share of the loan portfolio,0,5 per cent,SYNDOC-018,RBI/2022-23/SYN-043,2022-11-22,2022-11-22,superseded,9.1
+DL,fldg,cap on Default Loss Guarantee (DLG) cover as a share of the loan portfolio,2,5 per cent,SYNDOC-096,RBI/2025-26/SYN-041,2025-09-02,2025-09-02,in_force,9.1
+DL,lsp_grievance,time allowed to resolve a borrower complaint against an LSP or DLA,0,30 days,SYNDOC-018,RBI/2022-23/SYN-043,2022-11-22,2022-11-22,superseded,7.3
+DL,lsp_grievance,time allowed to resolve a borrower complaint against an LSP or DLA,2,21 days,SYNDOC-096,RBI/2025-26/SYN-041,2025-09-02,2025-09-02,in_force,7.3
+DL,single_credit,single UPI or IMPS credit in a borrower account above which an alert is raised,0,not prescribed,SYNDOC-018,RBI/2022-23/SYN-043,2022-11-22,2022-11-22,superseded,
+DL,single_credit,single UPI or IMPS credit in a borrower account above which an alert is raised,2,"Rs 5,00,000",SYNDOC-096,RBI/2025-26/SYN-041,2025-09-02,2025-09-02,in_force,8.3
+DL,single_credit,single UPI or IMPS credit in a borrower account above which an alert is raised,3,"Rs 2,00,000",SYNDOC-127,RBI/2026-27/SYN-147,2026-12-18,2027-04-01,issued_not_yet_effective,3.3
+DL,cum_credit,cumulative credits in 30 days in a borrower account above which enhanced due diligence applies,0,not prescribed,SYNDOC-018,RBI/2022-23/SYN-043,2022-11-22,2022-11-22,superseded,
+DL,cum_credit,cumulative credits in 30 days in a borrower account above which enhanced due diligence applies,2,"Rs 25,00,000",SYNDOC-096,RBI/2025-26/SYN-041,2025-09-02,2025-09-02,in_force,8.3
+DL,cum_credit,cumulative credits in 30 days in a borrower account above which enhanced due diligence applies,3,"Rs 10,00,000",SYNDOC-127,RBI/2026-27/SYN-147,2026-12-18,2027-04-01,issued_not_yet_effective,3.4
+DL,data_abroad,time within which borrower data processed outside India must be deleted from foreign servers,0,24 hours,SYNDOC-018,RBI/2022-23/SYN-043,2022-11-22,2022-11-22,superseded,8.2
+DL,data_abroad,time within which borrower data processed outside India must be deleted from foreign servers,2,24 hours,SYNDOC-096,RBI/2025-26/SYN-041,2025-09-02,2025-09-02,in_force,8.2
+UPI,upi_limit,general per-transaction limit for person-to-person UPI payments,0,"Rs 1,00,000",SYNDOC-012,RBI/2022-23/SYN-029,2022-08-25,2022-08-25,superseded,5.1
+UPI,upi_limit,general per-transaction limit for person-to-person UPI payments,2,"Rs 1,00,000",SYNDOC-091,RBI/2025-26/SYN-027,2025-06-17,2025-06-17,in_force,5.1
+UPI,upi_special,"per-transaction limit for UPI payments to hospitals, educational institutions and tax payments",0,"Rs 1,00,000",SYNDOC-012,RBI/2022-23/SYN-029,2022-08-25,2022-08-25,superseded,5.2
+UPI,upi_special,"per-transaction limit for UPI payments to hospitals, educational institutions and tax payments",1,"Rs 5,00,000",SYNDOC-047,RBI/2023-24/SYN-063,2023-09-18,2023-09-18,superseded,3.1
+UPI,upi_special,"per-transaction limit for UPI payments to hospitals, educational institutions and tax payments",2,"Rs 5,00,000",SYNDOC-091,RBI/2025-26/SYN-027,2025-06-17,2025-06-17,in_force,5.2
+UPI,lite_txn,per-transaction limit for UPI Lite,0,Rs 200,SYNDOC-012,RBI/2022-23/SYN-029,2022-08-25,2022-08-25,superseded,6.1
+UPI,lite_txn,per-transaction limit for UPI Lite,1,Rs 500,SYNDOC-047,RBI/2023-24/SYN-063,2023-09-18,2023-09-18,superseded,3.2
+UPI,lite_txn,per-transaction limit for UPI Lite,2,"Rs 1,000",SYNDOC-091,RBI/2025-26/SYN-027,2025-06-17,2025-06-17,in_force,6.1
+UPI,lite_txn,per-transaction limit for UPI Lite,4,"Rs 2,000",SYNDOC-125,SYN-DRAFT/DPSS/UPI/2026-27,2026-12-06,,draft_not_in_force,3.1
+UPI,lite_bal,maximum balance in a UPI Lite on-device wallet,0,"Rs 2,000",SYNDOC-012,RBI/2022-23/SYN-029,2022-08-25,2022-08-25,superseded,6.1
+UPI,lite_bal,maximum balance in a UPI Lite on-device wallet,2,"Rs 5,000",SYNDOC-091,RBI/2025-26/SYN-027,2025-06-17,2025-06-17,in_force,6.1
+UPI,new_user,limit on the first transaction of a newly registered UPI user within 24 hours,0,"Rs 5,000",SYNDOC-012,RBI/2022-23/SYN-029,2022-08-25,2022-08-25,superseded,5.3
+UPI,new_user,limit on the first transaction of a newly registered UPI user within 24 hours,2,"Rs 5,000",SYNDOC-091,RBI/2025-26/SYN-027,2025-06-17,2025-06-17,in_force,5.3
+UPI,tat_upi,turn-around time for auto-reversal of failed UPI transactions,0,T+1 day,SYNDOC-012,RBI/2022-23/SYN-029,2022-08-25,2022-08-25,superseded,7.1
+UPI,tat_upi,turn-around time for auto-reversal of failed UPI transactions,2,T+1 day,SYNDOC-091,RBI/2025-26/SYN-027,2025-06-17,2025-06-17,in_force,7.1
+UPI,tat_upi,turn-around time for auto-reversal of failed UPI transactions,4,T+0 (same day),SYNDOC-125,SYN-DRAFT/DPSS/UPI/2026-27,2026-12-06,,draft_not_in_force,4.1
+UPI,comp_day,compensation payable per day of delay beyond the turn-around time,0,Rs 100,SYNDOC-012,RBI/2022-23/SYN-029,2022-08-25,2022-08-25,superseded,7.1
+UPI,comp_day,compensation payable per day of delay beyond the turn-around time,2,Rs 100,SYNDOC-091,RBI/2025-26/SYN-027,2025-06-17,2025-06-17,in_force,7.1
+UPI,comp_day,compensation payable per day of delay beyond the turn-around time,4,Rs 150,SYNDOC-125,SYN-DRAFT/DPSS/UPI/2026-27,2026-12-06,,draft_not_in_force,4.1
+PPI,small_load,monthly loading limit for small PPIs,0,"Rs 10,000",SYNDOC-009,RBI/2022-23/SYN-020,2022-05-23,2022-05-23,superseded,5.1
+PPI,small_load,monthly loading limit for small PPIs,2,"Rs 10,000",SYNDOC-080,RBI/2024-25/SYN-054,2025-01-29,2025-01-29,in_force,5.1
+PPI,small_year,annual loading limit for small PPIs,0,"Rs 1,20,000",SYNDOC-009,RBI/2022-23/SYN-020,2022-05-23,2022-05-23,superseded,5.1
+PPI,small_year,annual loading limit for small PPIs,2,"Rs 1,20,000",SYNDOC-080,RBI/2024-25/SYN-054,2025-01-29,2025-01-29,in_force,5.1
+PPI,full_out,maximum amount outstanding in a full-KYC PPI,0,"Rs 2,00,000",SYNDOC-009,RBI/2022-23/SYN-020,2022-05-23,2022-05-23,superseded,6.1
+PPI,full_out,maximum amount outstanding in a full-KYC PPI,2,"Rs 2,00,000",SYNDOC-080,RBI/2024-25/SYN-054,2025-01-29,2025-01-29,in_force,6.1
+PPI,full_out,maximum amount outstanding in a full-KYC PPI,3,"Rs 5,00,000",SYNDOC-116,RBI/2026-27/SYN-017,2026-08-11,2026-10-10,in_force,3.1
+PPI,cash_wd,cash withdrawal limit per transaction from a full-KYC PPI,0,"Rs 2,000",SYNDOC-009,RBI/2022-23/SYN-020,2022-05-23,2022-05-23,superseded,6.2
+PPI,cash_wd,cash withdrawal limit per transaction from a full-KYC PPI,2,"Rs 2,000",SYNDOC-080,RBI/2024-25/SYN-054,2025-01-29,2025-01-29,in_force,6.2
+PPI,cash_wd_month,monthly cash withdrawal limit from a full-KYC PPI,0,"Rs 10,000",SYNDOC-009,RBI/2022-23/SYN-020,2022-05-23,2022-05-23,superseded,6.2
+PPI,cash_wd_month,monthly cash withdrawal limit from a full-KYC PPI,2,"Rs 10,000",SYNDOC-080,RBI/2024-25/SYN-054,2025-01-29,2025-01-29,in_force,6.2
+PPI,convert,period within which a small PPI must be converted to a full-KYC PPI,0,24 months,SYNDOC-009,RBI/2022-23/SYN-020,2022-05-23,2022-05-23,superseded,5.3
+PPI,convert,period within which a small PPI must be converted to a full-KYC PPI,2,18 months,SYNDOC-080,RBI/2024-25/SYN-054,2025-01-29,2025-01-29,in_force,5.3
+PPI,escrow,minimum net worth of a non-bank PPI issuer,0,Rs 5 crore,SYNDOC-009,RBI/2022-23/SYN-020,2022-05-23,2022-05-23,superseded,7.1
+PPI,escrow,minimum net worth of a non-bank PPI issuer,2,Rs 15 crore,SYNDOC-080,RBI/2024-25/SYN-054,2025-01-29,2025-01-29,in_force,7.1
+NBFC,base_layer,asset size threshold for NBFCs in the Middle Layer,0,"Rs 1,000 crore",SYNDOC-008,RBI/2022-23/SYN-016,2022-05-22,2022-05-22,superseded,5.1
+NBFC,base_layer,asset size threshold for NBFCs in the Middle Layer,2,"Rs 1,000 crore",SYNDOC-085,RBI/2025-26/SYN-017,2025-04-10,2025-04-10,in_force,5.1
+NBFC,base_layer,asset size threshold for NBFCs in the Middle Layer,4,"Rs 1,500 crore",SYNDOC-122,SYN-DRAFT/DoR/NBFC/2026-27,2026-10-21,,draft_not_in_force,2.1
+NBFC,npa_days,overdue period for classification of an asset as NPA by NBFCs in the Base Layer,0,150 days,SYNDOC-008,RBI/2022-23/SYN-016,2022-05-22,2022-05-22,superseded,6.2
+NBFC,npa_days,overdue period for classification of an asset as NPA by NBFCs in the Base Layer,1,120 days,SYNDOC-042,RBI/2023-24/SYN-054,2023-08-24,2023-11-22,superseded,3.1
+NBFC,npa_days,overdue period for classification of an asset as NPA by NBFCs in the Base Layer,2,90 days,SYNDOC-085,RBI/2025-26/SYN-017,2025-04-10,2025-04-10,in_force,6.2
+NBFC,cet1,minimum Common Equity Tier 1 capital for NBFCs in the Upper Layer,0,9 per cent,SYNDOC-008,RBI/2022-23/SYN-016,2022-05-22,2022-05-22,superseded,6.1
+NBFC,cet1,minimum Common Equity Tier 1 capital for NBFCs in the Upper Layer,2,9 per cent,SYNDOC-085,RBI/2025-26/SYN-017,2025-04-10,2025-04-10,in_force,6.1
+NBFC,cet1,minimum Common Equity Tier 1 capital for NBFCs in the Upper Layer,4,10 per cent,SYNDOC-122,SYN-DRAFT/DoR/NBFC/2026-27,2026-10-21,,draft_not_in_force,3.1
+NBFC,ipo_fin,ceiling on IPO financing per borrower,0,"Rs 1,00,00,000",SYNDOC-008,RBI/2022-23/SYN-016,2022-05-22,2022-05-22,superseded,7.3
+NBFC,ipo_fin,ceiling on IPO financing per borrower,2,"Rs 1,00,00,000",SYNDOC-085,RBI/2025-26/SYN-017,2025-04-10,2025-04-10,in_force,7.3
+NBFC,ipo_fin,ceiling on IPO financing per borrower,4,"Rs 25,00,000",SYNDOC-122,SYN-DRAFT/DoR/NBFC/2026-27,2026-10-21,,draft_not_in_force,4.3
+NBFC,single_exp,single borrower exposure limit as a share of Tier 1 capital for NBFCs in the Middle Layer,0,20 per cent,SYNDOC-008,RBI/2022-23/SYN-016,2022-05-22,2022-05-22,superseded,6.3
+NBFC,single_exp,single borrower exposure limit as a share of Tier 1 capital for NBFCs in the Middle Layer,2,25 per cent,SYNDOC-085,RBI/2025-26/SYN-017,2025-04-10,2025-04-10,in_force,6.3
+NBFC,ccr_cool,minimum residency of an NBFC in the Upper Layer before it can move out,0,5 years,SYNDOC-008,RBI/2022-23/SYN-016,2022-05-22,2022-05-22,superseded,5.2
+NBFC,ccr_cool,minimum residency of an NBFC in the Upper Layer before it can move out,2,5 years,SYNDOC-085,RBI/2025-26/SYN-017,2025-04-10,2025-04-10,in_force,5.2
+FRM,fmr_days,time for reporting a fraud to the Reserve Bank (FMR) after classification,0,21 days,SYNDOC-011,RBI/2022-23/SYN-027,2022-07-13,2022-07-13,superseded,8.1
+FRM,fmr_days,time for reporting a fraud to the Reserve Bank (FMR) after classification,1,14 days,SYNDOC-036,RBI/2023-24/SYN-046,2023-07-25,2023-08-24,superseded,3.1
+FRM,fmr_days,time for reporting a fraud to the Reserve Bank (FMR) after classification,2,14 days,SYNDOC-092,RBI/2025-26/SYN-028,2025-06-26,2025-06-26,in_force,8.1
+FRM,fmr_days,time for reporting a fraud to the Reserve Bank (FMR) after classification,3,7 days,SYNDOC-110,RBI/2026-27/SYN-013,2026-05-22,2026-05-22,in_force,3.1
+FRM,rfa_days,time to decide on classifying a Red Flagged Account as fraud,0,180 days,SYNDOC-011,RBI/2022-23/SYN-027,2022-07-13,2022-07-13,superseded,6.2
+FRM,rfa_days,time to decide on classifying a Red Flagged Account as fraud,2,180 days,SYNDOC-092,RBI/2025-26/SYN-028,2025-06-26,2025-06-26,in_force,6.2
+FRM,scbmf,fraud amount above which cases are monitored by the Special Committee of the Board,0,"Rs 1,00,00,000",SYNDOC-011,RBI/2022-23/SYN-027,2022-07-13,2022-07-13,superseded,5.2
+FRM,scbmf,fraud amount above which cases are monitored by the Special Committee of the Board,2,"Rs 50,00,000",SYNDOC-092,RBI/2025-26/SYN-028,2025-06-26,2025-06-26,in_force,5.2
+FRM,police,fraud amount above which a complaint is lodged with the CBI (public sector banks),0,"Rs 3,00,00,000",SYNDOC-011,RBI/2022-23/SYN-027,2022-07-13,2022-07-13,superseded,8.2
+FRM,police,fraud amount above which a complaint is lodged with the CBI (public sector banks),2,"Rs 3,00,00,000",SYNDOC-092,RBI/2025-26/SYN-028,2025-06-26,2025-06-26,in_force,8.2
+FRM,scn_days,minimum time given to a person to respond to a show cause notice before classification as fraud,0,14 days,SYNDOC-011,RBI/2022-23/SYN-027,2022-07-13,2022-07-13,superseded,7.1
+FRM,scn_days,minimum time given to a person to respond to a show cause notice before classification as fraud,1,21 days,SYNDOC-036,RBI/2023-24/SYN-046,2023-07-25,2023-08-24,superseded,3.2
+FRM,scn_days,minimum time given to a person to respond to a show cause notice before classification as fraud,2,21 days,SYNDOC-092,RBI/2025-26/SYN-028,2025-06-26,2025-06-26,in_force,7.1
+FRM,staff_acc,time for completing staff accountability examination,0,6 months,SYNDOC-011,RBI/2022-23/SYN-027,2022-07-13,2022-07-13,superseded,7.2
+FRM,staff_acc,time for completing staff accountability examination,2,6 months,SYNDOC-092,RBI/2025-26/SYN-028,2025-06-26,2025-06-26,in_force,7.2
+CSITE,incident,time within which a cyber security incident must be reported to the Reserve Bank,0,6 hours,SYNDOC-014,RBI/2022-23/SYN-033,2022-09-25,2022-09-25,superseded,6.2
+CSITE,incident,time within which a cyber security incident must be reported to the Reserve Bank,2,4 hours,SYNDOC-081,RBI/2024-25/SYN-057,2025-02-16,2025-02-16,in_force,6.2
+CSITE,incident,time within which a cyber security incident must be reported to the Reserve Bank,3,2 hours,SYNDOC-123,RBI/2026-27/SYN-020,2026-11-02,2027-01-01,issued_not_yet_effective,3.1
+CSITE,rto,Recovery Time Objective for critical information systems,0,4 hours,SYNDOC-014,RBI/2022-23/SYN-033,2022-09-25,2022-09-25,superseded,7.1
+CSITE,rto,Recovery Time Objective for critical information systems,2,2 hours,SYNDOC-081,RBI/2024-25/SYN-057,2025-02-16,2025-02-16,in_force,7.1
+CSITE,rpo,Recovery Point Objective for critical information systems,0,30 minutes,SYNDOC-014,RBI/2022-23/SYN-033,2022-09-25,2022-09-25,superseded,7.1
+CSITE,rpo,Recovery Point Objective for critical information systems,2,15 minutes,SYNDOC-081,RBI/2024-25/SYN-057,2025-02-16,2025-02-16,in_force,7.1
+CSITE,itsc,minimum frequency of IT Strategy Committee meetings,0,once a quarter,SYNDOC-014,RBI/2022-23/SYN-033,2022-09-25,2022-09-25,superseded,5.1
+CSITE,itsc,minimum frequency of IT Strategy Committee meetings,2,once a quarter,SYNDOC-081,RBI/2024-25/SYN-057,2025-02-16,2025-02-16,in_force,5.1
+CSITE,vapt,frequency of vulnerability assessment and penetration testing for critical systems,0,once a year,SYNDOC-014,RBI/2022-23/SYN-033,2022-09-25,2022-09-25,superseded,6.3
+CSITE,vapt,frequency of vulnerability assessment and penetration testing for critical systems,1,once in six months,SYNDOC-045,RBI/2023-24/SYN-059,2023-09-05,2023-10-05,superseded,3.1
+CSITE,vapt,frequency of vulnerability assessment and penetration testing for critical systems,2,once in six months,SYNDOC-081,RBI/2024-25/SYN-057,2025-02-16,2025-02-16,in_force,6.3
+CSITE,logs,retention period for security logs,0,180 days,SYNDOC-014,RBI/2022-23/SYN-033,2022-09-25,2022-09-25,superseded,6.1
+CSITE,logs,retention period for security logs,2,365 days,SYNDOC-081,RBI/2024-25/SYN-057,2025-02-16,2025-02-16,in_force,6.1
+CSITE,dr_drill,frequency of disaster recovery drills for critical systems,0,once a year,SYNDOC-014,RBI/2022-23/SYN-033,2022-09-25,2022-09-25,superseded,7.2
+CSITE,dr_drill,frequency of disaster recovery drills for critical systems,1,once in six months,SYNDOC-045,RBI/2023-24/SYN-059,2023-09-05,2023-10-05,superseded,3.2
+CSITE,dr_drill,frequency of disaster recovery drills for critical systems,2,once in six months,SYNDOC-081,RBI/2024-25/SYN-057,2025-02-16,2025-02-16,in_force,7.2
+OUT,out_review,frequency of review of material outsourcing arrangements,0,once a year,SYNDOC-003,RBI/2021-22/SYN-024,2022-03-03,2022-03-03,superseded,5.1
+OUT,out_review,frequency of review of material outsourcing arrangements,2,once a year,SYNDOC-103,RBI/2025-26/SYN-048,2025-11-03,2025-11-03,in_force,5.1
+OUT,out_notify,time to inform the Reserve Bank of a material outsourcing arrangement,0,not prescribed,SYNDOC-003,RBI/2021-22/SYN-024,2022-03-03,2022-03-03,superseded,
+OUT,out_notify,time to inform the Reserve Bank of a material outsourcing arrangement,2,30 days,SYNDOC-103,RBI/2025-26/SYN-048,2025-11-03,2025-11-03,in_force,5.2
+OUT,exit_time,minimum notice period in the exit clause of an outsourcing agreement,0,60 days,SYNDOC-003,RBI/2021-22/SYN-024,2022-03-03,2022-03-03,superseded,6.2
+OUT,exit_time,minimum notice period in the exit clause of an outsourcing agreement,2,90 days,SYNDOC-103,RBI/2025-26/SYN-048,2025-11-03,2025-11-03,in_force,6.2
+OUT,sp_breach,time within which a service provider must report a security breach to the RE,0,24 hours,SYNDOC-003,RBI/2021-22/SYN-024,2022-03-03,2022-03-03,superseded,6.3
+OUT,sp_breach,time within which a service provider must report a security breach to the RE,1,12 hours,SYNDOC-028,RBI/2023-24/SYN-031,2023-06-01,2023-06-01,superseded,3.1
+OUT,sp_breach,time within which a service provider must report a security breach to the RE,2,6 hours,SYNDOC-103,RBI/2025-26/SYN-048,2025-11-03,2025-11-03,in_force,6.3
+OUT,audit_cycle,frequency of audit of a service provider handling critical services,0,once in two years,SYNDOC-003,RBI/2021-22/SYN-024,2022-03-03,2022-03-03,superseded,7.1
+OUT,audit_cycle,frequency of audit of a service provider handling critical services,1,once a year,SYNDOC-028,RBI/2023-24/SYN-031,2023-06-01,2023-06-01,superseded,3.2
+OUT,audit_cycle,frequency of audit of a service provider handling critical services,2,once a year,SYNDOC-103,RBI/2025-26/SYN-048,2025-11-03,2025-11-03,in_force,7.1
+INT,eblr_reset,maximum interval between resets of interest rate under the external benchmark,0,3 months,SYNDOC-017,RBI/2022-23/SYN-039,2022-11-05,2022-11-05,superseded,5.1
+INT,eblr_reset,maximum interval between resets of interest rate under the external benchmark,2,3 months,SYNDOC-093,RBI/2025-26/SYN-032,2025-07-09,2025-07-09,in_force,5.1
+INT,spread_lock,minimum period for which the credit spread is kept unchanged except for change in credit risk,0,3 years,SYNDOC-017,RBI/2022-23/SYN-039,2022-11-05,2022-11-05,superseded,5.2
+INT,spread_lock,minimum period for which the credit spread is kept unchanged except for change in credit risk,2,3 years,SYNDOC-093,RBI/2025-26/SYN-032,2025-07-09,2025-07-09,in_force,5.2
+INT,mclr_review,frequency of review of MCLR,0,every month,SYNDOC-017,RBI/2022-23/SYN-039,2022-11-05,2022-11-05,superseded,5.3
+INT,mclr_review,frequency of review of MCLR,2,every month,SYNDOC-093,RBI/2025-26/SYN-032,2025-07-09,2025-07-09,in_force,5.3
+INT,foreclose,foreclosure charge on floating rate term loans to individuals for non-business purposes,0,nil,SYNDOC-017,RBI/2022-23/SYN-039,2022-11-05,2022-11-05,superseded,6.3
+INT,foreclose,foreclosure charge on floating rate term loans to individuals for non-business purposes,2,nil,SYNDOC-093,RBI/2025-26/SYN-032,2025-07-09,2025-07-09,in_force,6.3
+INT,switch_fixed,number of times a borrower may switch from floating to fixed rate during the tenor,0,not specified,SYNDOC-017,RBI/2022-23/SYN-039,2022-11-05,2022-11-05,superseded,6.2
+INT,switch_fixed,number of times a borrower may switch from floating to fixed rate during the tenor,1,at least once,SYNDOC-035,RBI/2023-24/SYN-045,2023-07-19,2023-10-17,superseded,3.1
+INT,switch_fixed,number of times a borrower may switch from floating to fixed rate during the tenor,2,at least twice,SYNDOC-093,RBI/2025-26/SYN-032,2025-07-09,2025-07-09,in_force,6.2
+INT,penal_notice,advance notice of change in penal charge policy to existing borrowers,0,not prescribed,SYNDOC-017,RBI/2022-23/SYN-039,2022-11-05,2022-11-05,superseded,
+INT,penal_notice,advance notice of change in penal charge policy to existing borrowers,1,30 days,SYNDOC-035,RBI/2023-24/SYN-045,2023-07-19,2023-10-17,superseded,3.2
+INT,penal_notice,advance notice of change in penal charge policy to existing borrowers,2,30 days,SYNDOC-093,RBI/2025-26/SYN-032,2025-07-09,2025-07-09,in_force,7.2
+PSL,psl_total,overall priority sector target for domestic commercial banks (share of ANBC),0,40 per cent,SYNDOC-013,RBI/2022-23/SYN-032,2022-08-29,2022-08-29,superseded,5.1
+PSL,psl_total,overall priority sector target for domestic commercial banks (share of ANBC),2,40 per cent,SYNDOC-088,RBI/2025-26/SYN-022,2025-06-07,2025-06-07,in_force,5.1
+PSL,psl_total,overall priority sector target for domestic commercial banks (share of ANBC),4,42 per cent,SYNDOC-120,SYN-DRAFT/FIDD/PSL/2026-27,2026-10-03,,draft_not_in_force,2.1
+PSL,psl_sfb,overall priority sector target for Small Finance Banks (share of ANBC),0,75 per cent,SYNDOC-013,RBI/2022-23/SYN-032,2022-08-29,2022-08-29,superseded,5.1
+PSL,psl_sfb,overall priority sector target for Small Finance Banks (share of ANBC),2,60 per cent,SYNDOC-088,RBI/2025-26/SYN-022,2025-06-07,2025-06-07,in_force,5.1
+PSL,agri,agriculture sub-target (share of ANBC),0,18 per cent,SYNDOC-013,RBI/2022-23/SYN-032,2022-08-29,2022-08-29,superseded,5.2
+PSL,agri,agriculture sub-target (share of ANBC),2,18 per cent,SYNDOC-088,RBI/2025-26/SYN-022,2025-06-07,2025-06-07,in_force,5.2
+PSL,smf,small and marginal farmers sub-target (share of ANBC),0,9 per cent,SYNDOC-013,RBI/2022-23/SYN-032,2022-08-29,2022-08-29,superseded,5.2
+PSL,smf,small and marginal farmers sub-target (share of ANBC),1,10 per cent,SYNDOC-022,RBI/2023-24/SYN-027,2023-04-27,2023-06-26,superseded,3.1
+PSL,smf,small and marginal farmers sub-target (share of ANBC),2,10 per cent,SYNDOC-088,RBI/2025-26/SYN-022,2025-06-07,2025-06-07,in_force,5.2
+PSL,weaker,weaker sections sub-target (share of ANBC),0,11 per cent,SYNDOC-013,RBI/2022-23/SYN-032,2022-08-29,2022-08-29,superseded,5.3
+PSL,weaker,weaker sections sub-target (share of ANBC),1,12 per cent,SYNDOC-022,RBI/2023-24/SYN-027,2023-04-27,2023-06-26,superseded,3.2
+PSL,weaker,weaker sections sub-target (share of ANBC),2,12 per cent,SYNDOC-088,RBI/2025-26/SYN-022,2025-06-07,2025-06-07,in_force,5.3
+PSL,micro,micro enterprises sub-target (share of ANBC),0,7.5 per cent,SYNDOC-013,RBI/2022-23/SYN-032,2022-08-29,2022-08-29,superseded,5.2
+PSL,micro,micro enterprises sub-target (share of ANBC),2,7.5 per cent,SYNDOC-088,RBI/2025-26/SYN-022,2025-06-07,2025-06-07,in_force,5.2
+PSL,house_metro,housing loan limit for priority sector classification in metropolitan centres,0,Rs 35 lakh,SYNDOC-013,RBI/2022-23/SYN-032,2022-08-29,2022-08-29,superseded,6.2
+PSL,house_metro,housing loan limit for priority sector classification in metropolitan centres,2,Rs 50 lakh,SYNDOC-088,RBI/2025-26/SYN-022,2025-06-07,2025-06-07,in_force,6.2
+PSL,house_metro,housing loan limit for priority sector classification in metropolitan centres,4,Rs 60 lakh,SYNDOC-120,SYN-DRAFT/FIDD/PSL/2026-27,2026-10-03,,draft_not_in_force,3.2
+PSL,edu,education loan limit for priority sector classification,0,Rs 20 lakh,SYNDOC-013,RBI/2022-23/SYN-032,2022-08-29,2022-08-29,superseded,6.1
+PSL,edu,education loan limit for priority sector classification,2,Rs 25 lakh,SYNDOC-088,RBI/2025-26/SYN-022,2025-06-07,2025-06-07,in_force,6.1
+DATA,abroad,time within which payment data processed abroad must be deleted from foreign systems and brought back to India,0,"one business day or 24 hours from payment processing, whichever is earlier",SYNDOC-010,RBI/2022-23/SYN-024,2022-06-17,2022-06-17,superseded,5.2
+DATA,abroad,time within which payment data processed abroad must be deleted from foreign systems and brought back to India,2,24 hours from payment processing,SYNDOC-094,RBI/2025-26/SYN-036,2025-07-17,2025-07-17,in_force,5.2
+DATA,sar,frequency of System Audit Report on data storage by a CERT-In empanelled auditor,0,once a year,SYNDOC-010,RBI/2022-23/SYN-024,2022-06-17,2022-06-17,superseded,6.1
+DATA,sar,frequency of System Audit Report on data storage by a CERT-In empanelled auditor,2,once a year,SYNDOC-094,RBI/2025-26/SYN-036,2025-07-17,2025-07-17,in_force,6.1
+DATA,sar_due,time to submit the System Audit Report after the end of the financial year,0,3 months,SYNDOC-010,RBI/2022-23/SYN-024,2022-06-17,2022-06-17,superseded,6.1
+DATA,sar_due,time to submit the System Audit Report after the end of the financial year,2,2 months,SYNDOC-094,RBI/2025-26/SYN-036,2025-07-17,2025-07-17,in_force,6.1
+DATA,breach,time to report unauthorised access to stored payment data to the Reserve Bank,0,not prescribed,SYNDOC-010,RBI/2022-23/SYN-024,2022-06-17,2022-06-17,superseded,
+DATA,breach,time to report unauthorised access to stored payment data to the Reserve Bank,1,6 hours,SYNDOC-039,RBI/2023-24/SYN-047,2023-08-17,2023-10-16,superseded,3.1
+DATA,breach,time to report unauthorised access to stored payment data to the Reserve Bank,2,6 hours,SYNDOC-094,RBI/2025-26/SYN-036,2025-07-17,2025-07-17,in_force,7.2
+GRV,io_escalate,time after which a partly or wholly rejected complaint must be escalated to the Internal Ombudsman,0,20 days,SYNDOC-016,RBI/2022-23/SYN-038,2022-11-04,2022-11-04,superseded,6.2
+GRV,io_escalate,time after which a partly or wholly rejected complaint must be escalated to the Internal Ombudsman,2,20 days,SYNDOC-079,RBI/2024-25/SYN-050,2025-01-26,2025-01-26,in_force,6.2
+GRV,io_escalate,time after which a partly or wholly rejected complaint must be escalated to the Internal Ombudsman,3,14 days,SYNDOC-108,RBI/2025-26/SYN-049,2026-02-22,2026-03-24,in_force,3.1
+GRV,re_resolve,time for the RE to resolve a complaint before the customer may approach the RBI Ombudsman,0,30 days,SYNDOC-016,RBI/2022-23/SYN-038,2022-11-04,2022-11-04,superseded,5.2
+GRV,re_resolve,time for the RE to resolve a complaint before the customer may approach the RBI Ombudsman,2,30 days,SYNDOC-079,RBI/2024-25/SYN-050,2025-01-26,2025-01-26,in_force,5.2
+GRV,comp_cap,maximum compensation the RBI Ombudsman may award for consequential loss,0,Rs 20 lakh,SYNDOC-016,RBI/2022-23/SYN-038,2022-11-04,2022-11-04,superseded,7.1
+GRV,comp_cap,maximum compensation the RBI Ombudsman may award for consequential loss,2,Rs 30 lakh,SYNDOC-079,RBI/2024-25/SYN-050,2025-01-26,2025-01-26,in_force,7.1
+GRV,mental,"maximum compensation for loss of time, expenses and mental agony",0,Rs 1 lakh,SYNDOC-016,RBI/2022-23/SYN-038,2022-11-04,2022-11-04,superseded,7.1
+GRV,mental,"maximum compensation for loss of time, expenses and mental agony",2,Rs 3 lakh,SYNDOC-079,RBI/2024-25/SYN-050,2025-01-26,2025-01-26,in_force,7.1
+GRV,io_branches,number of banking outlets above which a bank must appoint an Internal Ombudsman,0,more than ten,SYNDOC-016,RBI/2022-23/SYN-038,2022-11-04,2022-11-04,superseded,6.1
+GRV,io_branches,number of banking outlets above which a bank must appoint an Internal Ombudsman,2,more than ten,SYNDOC-079,RBI/2024-25/SYN-050,2025-01-26,2025-01-26,in_force,6.1
+GRV,io_tenure,tenure of the Internal Ombudsman,0,three to five years,SYNDOC-016,RBI/2022-23/SYN-038,2022-11-04,2022-11-04,superseded,6.1
+GRV,io_tenure,tenure of the Internal Ombudsman,2,three to five years,SYNDOC-079,RBI/2024-25/SYN-050,2025-01-26,2025-01-26,in_force,6.1
+CLM,min_share,minimum share of each loan to be retained by the originating RE,0,20 per cent,SYNDOC-001,RBI/2021-22/SYN-020,2022-01-21,2022-01-21,superseded,5.2
+CLM,min_share,minimum share of each loan to be retained by the originating RE,2,10 per cent,SYNDOC-083,RBI/2024-25/SYN-058,2025-03-11,2025-03-11,in_force,5.2
+CLM,settle,time within which the partner RE must take its share into its books,0,30 days,SYNDOC-001,RBI/2021-22/SYN-020,2022-01-21,2022-01-21,superseded,5.2
+CLM,settle,time within which the partner RE must take its share into its books,2,15 days,SYNDOC-083,RBI/2024-25/SYN-058,2025-03-11,2025-03-11,in_force,5.2
+CLM,dlg_cl,cap on default loss guarantee by the originating RE in a co-lending arrangement,0,not prescribed,SYNDOC-001,RBI/2021-22/SYN-020,2022-01-21,2022-01-21,superseded,
+CLM,dlg_cl,cap on default loss guarantee by the originating RE in a co-lending arrangement,2,5 per cent,SYNDOC-083,RBI/2024-25/SYN-058,2025-03-11,2025-03-11,in_force,6.2
+CLM,disclose,frequency of disclosure of co-lending portfolio on the website,0,annually,SYNDOC-001,RBI/2021-22/SYN-020,2022-01-21,2022-01-21,superseded,7.2
+CLM,disclose,frequency of disclosure of co-lending portfolio on the website,2,quarterly,SYNDOC-083,RBI/2024-25/SYN-058,2025-03-11,2025-03-11,in_force,7.2
+CC,close_days,time to process a request for closure of a credit card,0,7 working days,SYNDOC-006,RBI/2021-22/SYN-033,2022-03-28,2022-03-28,superseded,6.1
+CC,close_days,time to process a request for closure of a credit card,2,7 working days,SYNDOC-090,RBI/2025-26/SYN-023,2025-06-10,2025-06-10,in_force,6.1
+CC,close_pen,penalty payable to the cardholder per day of delay in closing a card,0,Rs 500,SYNDOC-006,RBI/2021-22/SYN-033,2022-03-28,2022-03-28,superseded,6.1
+CC,close_pen,penalty payable to the cardholder per day of delay in closing a card,2,Rs 500,SYNDOC-090,RBI/2025-26/SYN-023,2025-06-10,2025-06-10,in_force,6.1
+CC,activate,time after which an unactivated card must be closed after seeking consent,0,30 days,SYNDOC-006,RBI/2021-22/SYN-033,2022-03-28,2022-03-28,superseded,5.2
+CC,activate,time after which an unactivated card must be closed after seeking consent,2,30 days,SYNDOC-090,RBI/2025-26/SYN-023,2025-06-10,2025-06-10,in_force,5.2
+CC,unsolicited,refund for charges on an unsolicited card,0,twice the charges,SYNDOC-006,RBI/2021-22/SYN-033,2022-03-28,2022-03-28,superseded,5.1
+CC,unsolicited,refund for charges on an unsolicited card,2,twice the charges,SYNDOC-090,RBI/2025-26/SYN-023,2025-06-10,2025-06-10,in_force,5.1
+CC,billing,number of times a cardholder may change the billing cycle,0,at least once,SYNDOC-006,RBI/2021-22/SYN-033,2022-03-28,2022-03-28,superseded,7.1
+CC,billing,number of times a cardholder may change the billing cycle,2,at least once,SYNDOC-090,RBI/2025-26/SYN-023,2025-06-10,2025-06-10,in_force,7.1
+CC,limit_consent,time for which a credit limit increase offer remains valid without explicit consent,0,not permitted,SYNDOC-006,RBI/2021-22/SYN-033,2022-03-28,2022-03-28,superseded,5.3
+CC,limit_consent,time for which a credit limit increase offer remains valid without explicit consent,2,not permitted,SYNDOC-090,RBI/2025-26/SYN-023,2025-06-10,2025-06-10,in_force,5.3
+CC,report_cic,time to report closure of a card to Credit Information Companies,0,30 days,SYNDOC-006,RBI/2021-22/SYN-033,2022-03-28,2022-03-28,superseded,6.2
+CC,report_cic,time to report closure of a card to Credit Information Companies,2,30 days,SYNDOC-090,RBI/2025-26/SYN-023,2025-06-10,2025-06-10,in_force,6.2
+AA,aa_nof,minimum Net Owned Fund for an NBFC-AA,0,Rs 2 crore,SYNDOC-015,RBI/2022-23/SYN-037,2022-10-02,2022-10-02,superseded,5.1
+AA,aa_nof,minimum Net Owned Fund for an NBFC-AA,2,Rs 2 crore,SYNDOC-087,RBI/2025-26/SYN-018,2025-04-12,2025-04-12,in_force,5.1
+AA,aa_nof,minimum Net Owned Fund for an NBFC-AA,4,Rs 5 crore,SYNDOC-126,SYN-DRAFT/DoR/AA/2026-27,2026-12-11,,draft_not_in_force,2.1
+AA,revoke,time within which revocation of consent must take effect,0,within 24 hours,SYNDOC-015,RBI/2022-23/SYN-037,2022-10-02,2022-10-02,superseded,6.2
+AA,revoke,time within which revocation of consent must take effect,2,within one hour,SYNDOC-087,RBI/2025-26/SYN-018,2025-04-12,2025-04-12,in_force,6.2
+AA,revoke,time within which revocation of consent must take effect,4,immediately,SYNDOC-126,SYN-DRAFT/DoR/AA/2026-27,2026-12-11,,draft_not_in_force,3.2
+AA,fip_time,time within which an FIP must share data after a valid request,0,not specified,SYNDOC-015,RBI/2022-23/SYN-037,2022-10-02,2022-10-02,superseded,6.3
+AA,fip_time,time within which an FIP must share data after a valid request,1,within 10 seconds for online requests,SYNDOC-040,RBI/2023-24/SYN-051,2023-08-18,2023-08-18,superseded,3.1
+AA,fip_time,time within which an FIP must share data after a valid request,2,within 10 seconds for online requests,SYNDOC-087,RBI/2025-26/SYN-018,2025-04-12,2025-04-12,in_force,6.3
+AA,fip_time,time within which an FIP must share data after a valid request,4,within 5 seconds for online requests,SYNDOC-126,SYN-DRAFT/DoR/AA/2026-27,2026-12-11,,draft_not_in_force,3.3
+AA,aa_griev,time for an AA to resolve a customer complaint,0,30 days,SYNDOC-015,RBI/2022-23/SYN-037,2022-10-02,2022-10-02,superseded,7.1
+AA,aa_griev,time for an AA to resolve a customer complaint,2,30 days,SYNDOC-087,RBI/2025-26/SYN-018,2025-04-12,2025-04-12,in_force,7.1
+AA,aa_griev,time for an AA to resolve a customer complaint,4,21 days,SYNDOC-126,SYN-DRAFT/DoR/AA/2026-27,2026-12-11,,draft_not_in_force,4.1
+AA,fiu_delete,time within which an FIU must delete data after the consent expires,0,as per its policy,SYNDOC-015,RBI/2022-23/SYN-037,2022-10-02,2022-10-02,superseded,6.3
+AA,fiu_delete,time within which an FIU must delete data after the consent expires,2,within 7 days of expiry,SYNDOC-087,RBI/2025-26/SYN-018,2025-04-12,2025-04-12,in_force,6.3
+AA,fiu_delete,time within which an FIU must delete data after the consent expires,4,within 24 hours of expiry,SYNDOC-126,SYN-DRAFT/DoR/AA/2026-27,2026-12-11,,draft_not_in_force,3.3
+FPC,call_hours,hours within which recovery calls may be made to borrowers,0,08:00 to 19:00 hours,SYNDOC-007,RBI/2022-23/SYN-015,2022-04-05,2022-04-05,superseded,6.1
+FPC,call_hours,hours within which recovery calls may be made to borrowers,2,08:00 to 19:00 hours,SYNDOC-101,RBI/2025-26/SYN-043,2025-10-19,2025-10-19,in_force,6.1
+FPC,agent_train,minimum training required for recovery agents,0,100 hours,SYNDOC-007,RBI/2022-23/SYN-015,2022-04-05,2022-04-05,superseded,6.2
+FPC,agent_train,minimum training required for recovery agents,2,"100 hours, with IIBF certification",SYNDOC-101,RBI/2025-26/SYN-043,2025-10-19,2025-10-19,in_force,6.2
+FPC,repossess,notice to the borrower before repossession of security,0,7 days,SYNDOC-007,RBI/2022-23/SYN-015,2022-04-05,2022-04-05,superseded,6.3
+FPC,repossess,notice to the borrower before repossession of security,2,7 days,SYNDOC-101,RBI/2025-26/SYN-043,2025-10-19,2025-10-19,in_force,6.3
+FPC,doc_return,time to return original property documents after full repayment,0,not prescribed,SYNDOC-007,RBI/2022-23/SYN-015,2022-04-05,2022-04-05,superseded,
+FPC,doc_return,time to return original property documents after full repayment,1,30 days,SYNDOC-051,RBI/2023-24/SYN-067,2023-10-11,2023-12-10,superseded,3.1
+FPC,doc_return,time to return original property documents after full repayment,2,30 days,SYNDOC-101,RBI/2025-26/SYN-043,2025-10-19,2025-10-19,in_force,7.1
+FPC,doc_comp,compensation payable per day of delay in returning property documents,0,not prescribed,SYNDOC-007,RBI/2022-23/SYN-015,2022-04-05,2022-04-05,superseded,
+FPC,doc_comp,compensation payable per day of delay in returning property documents,1,"Rs 5,000",SYNDOC-051,RBI/2023-24/SYN-067,2023-10-11,2023-12-10,superseded,3.2
+FPC,doc_comp,compensation payable per day of delay in returning property documents,2,"Rs 5,000",SYNDOC-101,RBI/2025-26/SYN-043,2025-10-19,2025-10-19,in_force,7.2
+FPC,sanction_lang,language in which the sanction letter is to be provided,0,English,SYNDOC-007,RBI/2022-23/SYN-015,2022-04-05,2022-04-05,superseded,5.2
+FPC,sanction_lang,language in which the sanction letter is to be provided,1,vernacular language or a language understood by the borrower,SYNDOC-051,RBI/2023-24/SYN-067,2023-10-11,2023-12-10,superseded,3.3
+FPC,sanction_lang,language in which the sanction letter is to be provided,2,vernacular language or a language understood by the borrower,SYNDOC-101,RBI/2025-26/SYN-043,2025-10-19,2025-10-19,in_force,5.2
+CIC,submit,frequency of submission of credit information to CICs,0,monthly,SYNDOC-005,RBI/2021-22/SYN-029,2022-03-17,2022-03-17,superseded,5.1
+CIC,submit,frequency of submission of credit information to CICs,1,fortnightly,SYNDOC-033,RBI/2023-24/SYN-037,2023-07-14,2023-07-14,superseded,3.1
+CIC,submit,frequency of submission of credit information to CICs,2,fortnightly,SYNDOC-102,RBI/2025-26/SYN-044,2025-10-23,2025-10-23,in_force,5.1
+CIC,submit,frequency of submission of credit information to CICs,3,weekly,SYNDOC-109,RBI/2025-26/SYN-051,2026-03-28,2027-07-01,issued_not_yet_effective,3.1
+CIC,dispute,time for resolving a customer dispute on credit information,0,30 days,SYNDOC-005,RBI/2021-22/SYN-029,2022-03-17,2022-03-17,superseded,6.2
+CIC,dispute,time for resolving a customer dispute on credit information,2,30 days,SYNDOC-102,RBI/2025-26/SYN-044,2025-10-23,2025-10-23,in_force,6.2
+CIC,dispute,time for resolving a customer dispute on credit information,3,21 days,SYNDOC-109,RBI/2025-26/SYN-051,2026-03-28,2027-07-01,issued_not_yet_effective,3.2
+CIC,dispute_comp,compensation per day of delay in resolving a credit information dispute,0,Rs 100,SYNDOC-005,RBI/2021-22/SYN-029,2022-03-17,2022-03-17,superseded,6.2
+CIC,dispute_comp,compensation per day of delay in resolving a credit information dispute,2,Rs 100,SYNDOC-102,RBI/2025-26/SYN-044,2025-10-23,2025-10-23,in_force,6.2
+CIC,free_report,number of free full credit reports per calendar year,0,one,SYNDOC-005,RBI/2021-22/SYN-029,2022-03-17,2022-03-17,superseded,6.1
+CIC,free_report,number of free full credit reports per calendar year,2,one,SYNDOC-102,RBI/2025-26/SYN-044,2025-10-23,2025-10-23,in_force,6.1
+CIC,free_report,number of free full credit reports per calendar year,3,two,SYNDOC-109,RBI/2025-26/SYN-051,2026-03-28,2027-07-01,issued_not_yet_effective,3.3
+CIC,default_alert,advance notice to the borrower before reporting a default,0,not prescribed,SYNDOC-005,RBI/2021-22/SYN-029,2022-03-17,2022-03-17,superseded,
+CIC,default_alert,advance notice to the borrower before reporting a default,2,7 days,SYNDOC-102,RBI/2025-26/SYN-044,2025-10-23,2025-10-23,in_force,5.2
+PA,nw_entry,minimum net worth of a non-bank payment aggregator at the time of application,0,Rs 15 crore,SYNDOC-002,RBI/2021-22/SYN-022,2022-01-23,2022-01-23,superseded,5.1
+PA,nw_entry,minimum net worth of a non-bank payment aggregator at the time of application,2,Rs 15 crore,SYNDOC-099,RBI/2025-26/SYN-042,2025-10-15,2025-10-15,in_force,5.1
+PA,nw_entry,minimum net worth of a non-bank payment aggregator at the time of application,4,Rs 25 crore,SYNDOC-124,SYN-DRAFT/DPSS/PA/2026-27,2026-11-04,,draft_not_in_force,2.1
+PA,nw_3,minimum net worth of a non-bank payment aggregator by the end of the third year,0,Rs 25 crore,SYNDOC-002,RBI/2021-22/SYN-022,2022-01-23,2022-01-23,superseded,5.1
+PA,nw_3,minimum net worth of a non-bank payment aggregator by the end of the third year,2,Rs 25 crore,SYNDOC-099,RBI/2025-26/SYN-042,2025-10-15,2025-10-15,in_force,5.1
+PA,nw_3,minimum net worth of a non-bank payment aggregator by the end of the third year,4,Rs 50 crore,SYNDOC-124,SYN-DRAFT/DPSS/PA/2026-27,2026-11-04,,draft_not_in_force,2.1
+PA,settle_pa,settlement period for crediting merchants from the escrow account,0,T+1,SYNDOC-002,RBI/2021-22/SYN-022,2022-01-23,2022-01-23,superseded,6.1
+PA,settle_pa,settlement period for crediting merchants from the escrow account,2,T+1,SYNDOC-099,RBI/2025-26/SYN-042,2025-10-15,2025-10-15,in_force,6.1
+PA,settle_pa,settlement period for crediting merchants from the escrow account,4,T+0,SYNDOC-124,SYN-DRAFT/DPSS/PA/2026-27,2026-11-04,,draft_not_in_force,3.1
+PA,pa_cb,per-unit limit for import or export transactions by a cross-border payment aggregator,0,Rs 25 lakh,SYNDOC-002,RBI/2021-22/SYN-022,2022-01-23,2022-01-23,superseded,8.1
+PA,pa_cb,per-unit limit for import or export transactions by a cross-border payment aggregator,2,Rs 10 lakh,SYNDOC-099,RBI/2025-26/SYN-042,2025-10-15,2025-10-15,in_force,8.1
+PA,merchant_kyc,frequency of review of merchant due diligence for high-risk merchants,0,once a year,SYNDOC-002,RBI/2021-22/SYN-022,2022-01-23,2022-01-23,superseded,7.1
+PA,merchant_kyc,frequency of review of merchant due diligence for high-risk merchants,2,once in six months,SYNDOC-099,RBI/2025-26/SYN-042,2025-10-15,2025-10-15,in_force,7.1
+PA,merchant_kyc,frequency of review of merchant due diligence for high-risk merchants,4,once a quarter,SYNDOC-124,SYN-DRAFT/DPSS/PA/2026-27,2026-11-04,,draft_not_in_force,4.1

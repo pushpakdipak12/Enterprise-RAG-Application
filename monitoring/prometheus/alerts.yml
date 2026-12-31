@@ -1,0 +1,103 @@
+# Alert rules for the RBI RAG app (phase 6). Thresholds are starting points: tune them to your traffic.
+groups:
+  - name: rag-availability
+    rules:
+      - alert: RagAppDown
+        expr: up{job="rag-app"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "Prometheus can't scrape the RAG app"
+          description: "The /metrics endpoint of {{ $labels.instance }} has not answered for 2 minutes."
+      - alert: RagHighErrorRate
+        expr: |
+          (sum(rate(rag_http_requests_total{route=~"/api/.*", status=~"5.."}[5m]))
+            / sum(rate(rag_http_requests_total{route=~"/api/.*"}[5m]))) > 0.05
+          and sum(rate(rag_http_requests_total{route=~"/api/.*"}[5m])) > 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "More than 5% of API requests fail with a 5xx"
+          description: "5xx share over 5 minutes is {{ $value | humanizePercentage }}. Check the Reliability dashboard and the traces."
+      - alert: RagHighLatencyP95
+        expr: |
+          histogram_quantile(0.95, sum by (le, route) (rate(rag_http_request_duration_seconds_bucket{route=~"/api/(ask|chat)"}[5m]))) > 8
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: "p95 latency of {{ $labels.route }} is over 8 s"
+          description: "p95 is {{ $value | humanizeDuration }} for 10 minutes. See the stage latency panel for the slow stage."
+  - name: rag-dependencies
+    rules:
+      - alert: RagBreakerOpen
+        expr: max by (dependency) (rag_breaker_state) == 2
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Circuit breaker for {{ $labels.dependency }} is open"
+          description: "Calls to {{ $labels.dependency }} are being refused at once; answers use the fallback path."
+      - alert: RagModelFallbackSpike
+        expr: |
+          sum(increase(rag_llm_fallbacks_total[15m])) > 10
+          or sum(increase(rag_answers_degraded_total[15m])) > 10
+        labels: {severity: warning}
+        annotations:
+          summary: "Many model fallbacks or degraded answers in 15 minutes"
+          description: "{{ $value }} fallbacks or degraded answers: the primary model provider may be failing or rate-limiting."
+      - alert: RagDependencyFailures
+        expr: sum by (dependency) (increase(rag_dependency_failures_total[10m])) > 20
+        labels: {severity: warning}
+        annotations:
+          summary: "{{ $labels.dependency }} is failing often"
+          description: "{{ $value }} failed calls to {{ $labels.dependency }} in 10 minutes (retries included)."
+  - name: rag-cost
+    rules:
+      - alert: RagDailyCostHigh
+        expr: sum(rag_cost_today_usd) > 5
+        labels: {severity: warning}
+        annotations:
+          summary: "LLM cost today is over USD 5 (example budget)"
+          description: "Cost so far today: USD {{ $value | printf \"%.2f\" }}. Edit the budget in monitoring/prometheus/alerts.yml."
+      - alert: RagTenantDailyCostHigh
+        expr: max by (tenant) (rag_cost_today_usd) > 2
+        labels: {severity: info}
+        annotations:
+          summary: "Bank {{ $labels.tenant }} spent over USD 2 on LLM calls today (example budget)"
+          description: "Cost today for {{ $labels.tenant }}: USD {{ $value | printf \"%.2f\" }}."
+      - alert: RagUnpricedModel
+        expr: sum by (provider, model) (increase(rag_llm_unpriced_calls_total[1h])) > 0
+        labels: {severity: info}
+        annotations:
+          summary: "Model {{ $labels.provider }}/{{ $labels.model }} has no price"
+          description: "Calls to it are counted at USD 0. Add it to config/model_prices.json."
+  - name: rag-quality
+    rules:
+      - alert: RagOnlineFaithfulnessLow
+        expr: |
+          (sum(rate(rag_online_faithfulness_sum[1h])) / sum(rate(rag_online_faithfulness_count[1h]))) < 0.7
+          and sum(increase(rag_online_faithfulness_count[1h])) >= 10
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "Sampled live answers are less faithful to their sources"
+          description: "Mean offline faithfulness of sampled answers over 1 h is {{ $value | printf \"%.2f\" }}. Open /api/quality/samples."
+      - alert: RagThumbsDownHigh
+        expr: |
+          (sum(increase(rag_feedback_total{rating="down"}[6h])) / sum(increase(rag_feedback_total[6h]))) > 0.3
+          and sum(increase(rag_feedback_total[6h])) >= 10
+        labels: {severity: warning}
+        annotations:
+          summary: "Over 30% of rated answers got a thumbs down in 6 hours"
+          description: "Thumbs-down share: {{ $value | humanizePercentage }}."
+      - alert: RagGuardrailAttackSpike
+        expr: sum(increase(rag_guardrail_blocks_total{stage="input", reason=~"injection|abuse"}[15m])) > 10
+        labels: {severity: warning}
+        annotations:
+          summary: "Many blocked injection or abuse attempts"
+          description: "{{ $value }} questions blocked as prompt injection or abuse in 15 minutes. Check the audit log."
+      - alert: RagEvalStale
+        expr: (time() - max(rag_eval_run_timestamp_seconds)) > 7 * 86400
+        labels: {severity: info}
+        annotations:
+          summary: "No answer-eval run in 7 days"
+          description: "Run scripts/eval_answers.py (or let CI run it) so quality regressions are caught."

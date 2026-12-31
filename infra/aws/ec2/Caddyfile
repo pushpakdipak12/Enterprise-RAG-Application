@@ -1,0 +1,13 @@
+# SITE_ADDRESS=rag.example.com -> HTTPS with an automatic Let's Encrypt certificate (DNS A record must
+# point at the instance, ports 80 and 443 open). Default :80 -> plain HTTP on the public IP (demo only).
+{$SITE_ADDRESS::80} {
+	encode gzip
+	# Prometheus scrapes /metrics inside Docker; never serve it to the internet
+	@metrics path /metrics
+	respond @metrics 404
+	reverse_proxy app:8000
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}
